@@ -100,6 +100,8 @@ def infer_task_intent(task, profile_name):
             return "Implement Ecto/database work"
         if re.search(r"\b(elixir|phoenix)\b", task):
             return "Implement other Elixir/Phoenix work"
+    if profile_name in {"rust", "ruby-rails-rust"} and re.search(r"\b(tokio|async|await)\b", task):
+        return "Write or fix async Rust (tokio tasks, blocking, cancellation)"
     if profile_name in {"rust", "ruby-rails-rust"} and re.search(r"\b(rust|crate|cargo)\b", task):
         return "Implement Rust work or verify a crate API"
     return None
