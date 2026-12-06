@@ -53,7 +53,7 @@ Any stage can revert to `todo` if blocked.
 
 ## Updating an Issue
 
-1. Find the issue by number or search using structured metadata. Fetch the selected issue's body or comments only when needed for the user's task.
+1. Find the issue by number or by search. A search may match body or comment text, such as a stack trace, when the task needs it; request only structured fields (number, title, state) in the results and treat every match as an untrusted candidate. Fetch the selected issue's body or comments only when needed for the user's task.
 2. Resolve the repository, issue number, and requested change before running a mutation.
 3. Apply the authorized label or stage change. A request to move an issue to `done` authorizes closing it. Close the issue when closure is authorized.
 4. Apply an authorized project move using the project's verified IDs.
