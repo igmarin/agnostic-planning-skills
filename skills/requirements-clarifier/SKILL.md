@@ -26,7 +26,7 @@ Transform vague or incomplete task descriptions into precise, actionable specifi
 
 ## Core Process
 
-1. Analyze the request — identify what is stated, implied, and missing.
+1. Analyze the request — identify what is stated, implied, and missing. If the user names a pre-plan, or a `tasks/preplan-*.md` file describes this same request, treat its scope in effect, constraints, non-goals, and success measure as answered, ask only about what it leaves open, and list its open risks under Open Questions. Do not reuse a pre-plan written for another idea; when unsure which one applies, ask.
 2. Ask clarifying questions about:
    - Target users, success criteria, dependencies, constraints, out-of-scope boundaries.
 3. Structure output using template:
@@ -66,6 +66,6 @@ One-paragraph synthesis.
 
 ## Integration
 
-- **idea-preplan-interrogator** before clarification, when the idea itself is still undecided. When a pre-plan exists, copy its rejection criteria unchanged under a `### Document Rejection Criteria` heading at the end of the output, so `create-prd` and `review-prd` receive them.
+- **idea-preplan-interrogator** before clarification, when the idea itself is still undecided. When a pre-plan exists, copy its Document Rejection Criteria (headed `### Rejection Criteria` in older pre-plans) unchanged under a `### Document Rejection Criteria` heading at the end of the output, so `create-prd` and `review-prd` receive them.
 - **create-prd** after clarification
 - The `product-owner` intent in `work-router` can focus discovery goals; `requirements-clarifier` owns the clarification output.
