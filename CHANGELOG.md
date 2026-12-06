@@ -15,6 +15,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - `github-issue` treats issue text as untrusted, requires explicit authorization for stage changes and project or milestone assignments, and closes issues when the user moves them to `done`.
+- `idea-preplan-interrogator`: covers non-software ideas and a "no document" target, treats an unknown problem or user as something to research instead of a reason not to build, and asks what reaching the success measure is worth.
+- `candor`: writing something no longer counts as checking it, only specific or doubtful recalled facts are labelled, a question is answered before any file is changed, and an answer that turns on a missing fact names that fact.
+- `requirements-clarifier` reuses a pre-plan's answers instead of asking for them again.
 - A pre-plan's rejection criteria now reach the PRD: `requirements-clarifier` and `create-prd` carry them into a Document Rejection Criteria section, and `review-prd` treats an unmet one as a Critical finding.
 - `create-prd` saves to `tasks/` inside the workspace instead of `/tasks/` at the filesystem root.
 - Setup documentation now explains the shared Agent Skills directory and use across supported coding tools.
