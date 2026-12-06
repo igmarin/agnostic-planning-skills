@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -27,3 +27,9 @@ jobs:
 
       - name: Validate skill catalog
         run: ./scripts/validate-skills.sh
+
+      - name: Test task-complexity-classifier
+        run: python3 -m unittest discover -s skills/task-complexity-classifier/tests
+
+      - name: Test link-claude-skills.sh
+        run: bash scripts/test-link-claude-skills.sh

@@ -22,6 +22,16 @@ Choose one profile for each skills directory. Pick the profile that contains the
 
 For example, use `ruby-rails-rust` on a computer where you work in both stacks. This keeps both available in Codex, Pi, and Kilo through their shared user skills directory. Use a project-level install only when it does not duplicate skills from your user profile. Each stack profile includes the same foundation skills, so the combined user profile is simpler when you switch stacks often.
 
+## Claude Code
+
+`setup-profile.sh` installs to `~/.agents/skills`, and Claude Code reads `~/.claude/skills` instead. After setting up or switching a profile, link the skills:
+
+```sh
+bash scripts/link-claude-skills.sh
+```
+
+It links new skills, repairs links that point to a missing directory, and leaves alone anything it didn't create: your own copy of a skill, or a link to somewhere else. For those it prints the `mv` command to run if you want the profile version. Running it twice changes nothing.
+
 ## Install with `npx skills`
 
 Use this when you want the skills without cloning the five repositories. It installs to `~/.agents/skills` and links or copies into each agent you name.

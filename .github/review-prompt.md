@@ -58,7 +58,7 @@ Every skill directory must contain a `SKILL.md` file with valid YAML frontmatter
 - Risk register outputs must include: risk description, likelihood, impact, mitigation, and owner fields — flag any missing column
 - Estimation outputs must not use purely subjective scales without a reference anchor (e.g. a T-shirt size table or Fibonacci reference must be defined or referenced)
 - Backlog outputs must include priority ordering rationale — "high/medium/low" labels without explanation are not sufficient
-- All skill cross-references (e.g. "run `generate-tasks` next") must use the canonical `name` from the skill's YAML frontmatter. Flag any reference that does not match an entry in `directory.json`
+- All skill cross-references (e.g. "run `plan-tickets` next") must use the canonical `name` from the skill's YAML frontmatter. Flag any reference that does not match an entry in `directory.json`
 
 **Suggestions:**
 
