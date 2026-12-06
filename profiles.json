@@ -37,7 +37,7 @@
       "extends": "ruby-rails",
       "repositories": {
         "rust-core-skills": [
-          "rust-essentials", "ownership-borrowing", "type-driven-design", "error-handling"
+          "rust-essentials", "ownership-borrowing", "type-driven-design", "error-handling", "async-tokio"
         ]
       }
     },
@@ -63,7 +63,7 @@
       "extends": "foundation",
       "repositories": {
         "rust-core-skills": [
-          "rust-essentials", "ownership-borrowing", "type-driven-design", "error-handling"
+          "rust-essentials", "ownership-borrowing", "type-driven-design", "error-handling", "async-tokio"
         ]
       }
     }
