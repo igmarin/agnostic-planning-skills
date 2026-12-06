@@ -22,17 +22,10 @@ node_modules/
 .agents/
 tmp/
 
-# Local review artifacts
-.rs-guard/
-
 # skills.sh install lockfile (regenerated per-machine by `npx skills add`)
 skills-lock.json
 report.json
 review-result.txt
-rs-guard-metrics.json
-/rs-guard
-rs-guard-x86_64-unknown-linux-gnu
-rs-guard-x86_64-unknown-linux-gnu.sha256
 
 # AI code intelligence artifacts
 .codegraph/
