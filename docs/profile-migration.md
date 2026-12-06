@@ -65,7 +65,7 @@ A count of `0` means this lock file has no record of the skill. Check the altern
 
 ## Personal defaults on every computer
 
-One command installs the default skills (`task-complexity-classifier`, `github-issue`, `i-have-adhd`, and all `ponytail*`) for Claude Code, Codex, Devin, Antigravity, Cline, Kilo, Pi, and Zed, and installs the classifier's Python dependencies. It is safe to re-run.
+One command installs the default skills (`task-complexity-classifier`, `github-issue`, `i-have-adhd`, and all `ponytail*`) for Claude Code, Codex, Devin, Antigravity, Cline, Kilo, Pi, and Zed, and installs the classifier's Python dependencies. It is safe to re-run. Third-party skills, the skills CLI and the Python packages are pinned to versions listed in the script; `npx skills update -g` does not move them, so edit the pin and re-run the script to upgrade.
 
 ```sh
 bash scripts/bootstrap-defaults.sh
