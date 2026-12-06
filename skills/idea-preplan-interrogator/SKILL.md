@@ -31,8 +31,8 @@ This skill decides whether an idea is worth specifying and what it is. When the 
 2. **Interrogate.** Each turn, ask 2 to 4 questions about the weakest uncovered item in the coverage table. Push vague words ("fast", "scalable", "simple") until the answer is a number or a named limit. Name any contradiction between two answers. If the user asks what you think, say which answer is weakest and why.
 3. **Propose the exit.** When every item is covered, recap in 3 to 5 bullets and propose moving on. The user can also end the interview early or keep going; items still uncovered go into the pre-plan as open risks.
 4. **State the verdict.** Pick one and tell the user before going on:
-   - **Don't build** when no problem or no user was established, or the worst failure costs more than the success measure is worth.
-   - **Narrow** when the constraints cannot hold the stated scope. Name the smaller scope that fits them.
+   - **Don't build** when no problem or no user was established, or the most likely failure costs more than the success measure is worth.
+   - **Narrow** when the constraints cannot hold the stated scope, or when the most costly failure outweighs the success measure and the user has not said how it is prevented or contained. Name the smaller scope that fits the constraints or removes that failure. If no such scope exists, the verdict is "Don't build".
    - **Proceed** otherwise.
 5. **Target and rejection criteria, one turn.** Skip this step on "Don't build". Ask which document the pre-plan feeds: a PRD, an ARD (Architecture Requirements Document), or deep research. In the same turn ask what would make the user reject that document. Turn each answer into a testable check: "be thorough" becomes "compares at least two options with cost and failure modes". If the user gives no criteria, write "Not defined" under Rejection Criteria.
 6. **Write the pre-plan.** Fill in the template and save it to `tasks/preplan-<slug>.md` in the workspace (kebab-case), creating `tasks/` if it is missing.
@@ -46,7 +46,7 @@ This skill decides whether an idea is worth specifying and what it is. When the 
 | Constraints | Hard limits with numbers: budget, time, stack, compliance |
 | Non-goals | At least one thing explicitly left out |
 | Success measure | An observable result with a threshold |
-| Worst failure | The most likely way this fails and what that costs |
+| Worst failure | The most likely way this fails, the most costly way it could credibly fail, and what each costs |
 
 ### Pre-plan template
 
@@ -57,7 +57,7 @@ This skill decides whether an idea is worth specifying and what it is. When the 
 Proceed | Narrow to <smaller scope> | Don't build. One sentence of reasoning taken from the user's answers.
 
 ### Brief
-Problem, user, hard constraints, non-goals, success measure, worst failure and its cost. On a Narrow verdict, describe the narrowed scope.
+Problem, user, hard constraints, non-goals, success measure, the most likely and the most costly failure with their costs. On a Narrow verdict, describe the narrowed scope.
 
 ### Open Risks and Unknowns
 - Uncovered coverage items and unresolved trade-offs.
@@ -72,7 +72,7 @@ Fill in Handoff by verdict and target:
 
 - **Don't build:** write "None".
 - **PRD:** name `requirements-clarifier` as the next skill, with this pre-plan as its input.
-- **ARD or deep research:** write a self-contained prompt that the user can paste into a fresh session. It holds the verdict, the scope in effect (the narrowed one on a Narrow verdict), the brief, and the rejection criteria.
+- **ARD or deep research:** write a self-contained prompt that the user can paste into a fresh session. It holds the verdict, the scope in effect (the narrowed one on a Narrow verdict), the brief, the open risks and unknowns as questions to investigate, and the rejection criteria.
 
 Keep the pre-plan to one page. It is not the PRD or the ARD.
 
@@ -81,9 +81,9 @@ Keep the pre-plan to one page. It is not the PRD or the ARD.
 Before saving the pre-plan:
 
 - [ ] The verdict is one of the three values and its reason comes from the user's answers.
-- [ ] Every coverage item is in the Brief or under Open Risks and Unknowns, including the worst failure and its cost.
+- [ ] Every coverage item is in the Brief or under Open Risks and Unknowns, including both failures and their costs.
 - [ ] Every rejection criterion can be checked with yes or no, or the section says "Not defined".
-- [ ] The Handoff matches the verdict and the target, and a pasted prompt states the scope in effect.
+- [ ] The Handoff matches the verdict and the target, and a pasted prompt states the scope in effect and every open risk.
 - [ ] The pre-plan fits on one page and contains no design.
 
 ## Integration
