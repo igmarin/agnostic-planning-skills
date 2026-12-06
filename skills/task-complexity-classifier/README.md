@@ -16,10 +16,10 @@ Uses Jev (TypeSafe AI) to figure out how complex a task is. Works with any AI ag
 
 ```bash
 # Using uv (recommended)
-uv add typesafe-sdk python-dotenv
+uv add typesafe-sdk==0.7.5 python-dotenv==1.2.4
 
 # Or using pip
-pip install typesafe-sdk python-dotenv
+pip install typesafe-sdk==0.7.5 python-dotenv==1.2.4
 ```
 
 ### 2. Set up your API key

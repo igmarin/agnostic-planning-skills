@@ -160,7 +160,7 @@ flowchart TB
 
 ### About `task-complexity-classifier`
 
-- It needs a `TYPESAFE_API_KEY` in your environment or in `~/.config/task-complexity-classifier/.env`, plus `pip install typesafe-sdk python-dotenv`.
+- It needs a `TYPESAFE_API_KEY` in your environment or in `~/.config/task-complexity-classifier/.env`, plus `pip install typesafe-sdk==0.7.5 python-dotenv==1.2.4`.
 - The task description you give it is sent to TypeSafe's API. Don't include secrets or customer data.
 - Without a key, or if the API fails, it returns `complex` with `fallback_used: true`. Read that as "unknown", not as a real rating.
 

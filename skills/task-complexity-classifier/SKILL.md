@@ -191,9 +191,9 @@ The tests cover class mapping, thresholds, error handling, key management, and o
 Install them:
 
 ```bash
-uv add typesafe-sdk python-dotenv
+uv add typesafe-sdk==0.7.5 python-dotenv==1.2.4
 # or
-pip install typesafe-sdk python-dotenv
+pip install typesafe-sdk==0.7.5 python-dotenv==1.2.4
 ```
 
 ## Things to avoid

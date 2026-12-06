@@ -77,7 +77,7 @@ Override the agents with `SKILLS_AGENTS="claude-code codex"`. Skip the Python st
 
 This skill calls Jev (TypeSafe AI). Installing it is not enough to get real classifications:
 
-1. `pip install typesafe-sdk python-dotenv` (or `uv add`).
+1. `pip install typesafe-sdk==0.7.5 python-dotenv==1.2.4` (or `uv add`).
 2. Set `TYPESAFE_API_KEY` in your environment or in `~/.config/task-complexity-classifier/.env` (mode 600).
 3. Check the wiring without an API call: `python3 ~/.agents/skills/task-complexity-classifier/classifier.py --dry-run "Fix a typo"`.
 
