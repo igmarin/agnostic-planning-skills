@@ -32,11 +32,13 @@ chmod 600 ~/.config/task-complexity-classifier/.env
 ```
 
 Add your TypeSafe API key to `.env`:
-```
+
+```text
 TYPESAFE_API_KEY=your_key_here
 ```
 
 Or just set it as an environment variable:
+
 ```bash
 export TYPESAFE_API_KEY=your_key_here
 ```
@@ -199,6 +201,7 @@ python classifier.py "Explain a small function"
 ## Why this is agnostic
 
 The original Codex Router had two parts:
+
 1. Jev classification — this part is agnostic
 2. Codex-specific routing — this part is not
 

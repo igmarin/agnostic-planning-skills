@@ -19,11 +19,13 @@ metadata:
 Transform vague or incomplete task descriptions into precise, actionable specifications.
 
 ## HARD-GATE
+
 - No code, no implementation, no editing of files.
 - Output clarified requirements as structured text.
 - If asked for implementation, respond: "I produce requirements, not code."
 
 ## Core Process
+
 1. Analyze the request — identify what is stated, implied, and missing.
 2. Ask clarifying questions about:
    - Target users, success criteria, dependencies, constraints, out-of-scope boundaries.
@@ -56,11 +58,13 @@ One-paragraph synthesis.
 4. Validate: can an engineer build it? can QA write tests? are at least 3 edge cases identified?
 
 ## Guidelines
+
 - Use testable, verifiable acceptance criteria (Given/When/Then).
 - State what is out of scope clearly.
 - Identify at least 3 edge cases.
 - No implementation details.
 
 ## Integration
+
 - **create-prd** after clarification
 - The `product-owner` intent in `work-router` can focus discovery goals; `requirements-clarifier` owns the clarification output.

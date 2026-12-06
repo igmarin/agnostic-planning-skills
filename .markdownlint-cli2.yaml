@@ -1,0 +1,4 @@
+# ticket-samples are raw issue bodies, not rendered docs
+ignores:
+  - "node_modules/**"
+  - "skills/plan-tickets/assets/ticket-samples/**"

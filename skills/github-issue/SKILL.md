@@ -19,10 +19,12 @@ DO NOT assume tracker credentials, project fields, or sprint IDs.
 ```
 
 ## Prerequisites
+
 - `gh` CLI installed and authenticated.
 - Working in a git repository with a GitHub remote.
 
 ## Label Conventions
+
 **Type** (required, one): `bug`, `new-feature`, `improvement`, `refactor`, `security`
 **Stage**: `todo`, `in-progress`, `in-review`, `done`
 **Phase** (optional): `phase-1`, etc.
@@ -30,9 +32,11 @@ DO NOT assume tracker credentials, project fields, or sprint IDs.
 All labels use kebab-case. New issues start with `todo`.
 
 ## Stage Lifecycle
-```
+
+```text
 todo → in-progress → in-review → done (closed)
 ```
+
 Any stage can revert to `todo` if blocked.
 
 ## Creating an Issue
@@ -60,4 +64,3 @@ For exact GraphQL queries and project board integration details, see [references
 |-------|---------------|
 | `plan-tickets` | Draft tickets before creating issues |
 | `plan-sprint` | After issues exist, select a sprint |
-

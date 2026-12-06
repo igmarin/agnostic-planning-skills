@@ -16,11 +16,13 @@ metadata:
 Produce a clear, honest status report.
 
 ## HARD-GATE
+
 - Do not fabricate progress; unknown → "needs update".
 - Do not hide blockers or risks.
 - Use active voice; cite blockers with owners.
 
 ## Core Process
+
 1. Gather task progress, sprint info, blockers, risk register.
 2. Categorize items: Accomplished, In Progress, Blocked, Upcoming.
 3. Write Executive Summary (2–4 sentences).
@@ -28,6 +30,7 @@ Produce a clear, honest status report.
 5. Verify no status is fabricated.
 
 ## STATUS_REPORT_TEMPLATE
+
 ```markdown
 # Status Report: [Project / Sprint Name]
 **Period:** [Start] – [End]   **Prepared:** [Date]   **Author:** [Name]
@@ -53,5 +56,6 @@ Produce a clear, honest status report.
 ```
 
 ## Integration
+
 - **identify-risks** for risk register
 - **estimate-tasks** for effort references

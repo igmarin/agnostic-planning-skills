@@ -184,6 +184,7 @@ Run the checks before opening a pull request:
 python3 scripts/validate-profiles.py                              # profiles and router; needs all five repos as siblings
 python3 -m unittest discover -s skills/task-complexity-classifier/tests
 bash scripts/test-link-claude-skills.sh
+npx -y markdownlint-cli2@0.24.2 '**/*.md'
 ```
 
 - Register a new skill in `directory.json` and `skills.sh.json`. Add it to `profiles.json` only if a profile should install it.
