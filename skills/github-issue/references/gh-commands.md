@@ -415,11 +415,13 @@ done
 ### Common Errors
 
 **Not authenticated:**
+
 ```bash
 gh auth login
 ```
 
 **Permission denied:**
+
 ```bash
 # Check current permissions
 gh repo view --json viewerPermission
@@ -428,6 +430,7 @@ gh repo view --json viewerPermission
 ```
 
 **Resource not found:**
+
 ```bash
 # Verify repo exists and you have access
 gh repo view
@@ -437,6 +440,7 @@ gh issue view ISSUE_NUMBER
 ```
 
 **Rate limiting:**
+
 ```bash
 # Check rate limit status
 gh api rate_limit

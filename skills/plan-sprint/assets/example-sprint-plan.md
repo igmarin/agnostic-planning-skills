@@ -1,6 +1,6 @@
 # Example Sprint Plan
 
-```
+```text
 Sprint 14 | 2025-08-04 → 2025-08-15 | 10 days | Team: 4 engineers
 Capacity: 4 × 10 × 6h × 0.8 = 192h | Velocity baseline: 38 pts
 

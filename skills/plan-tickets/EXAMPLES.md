@@ -6,7 +6,7 @@
 
 **Resulting ticket:**
 
-```
+```text
 BE | Add Google OAuth2 callback endpoint
 
 Classification: type=Story, area=backend, execution_order=foundation, dependency_level=unblocked, target_bucket=next-dev-sprint
@@ -26,6 +26,7 @@ Classification: type=Story, area=backend, execution_order=foundation, dependency
 ```
 
 **Create-in-tracker readiness:**
+
 - Output mode: draft-only; no issue has been created.
 - Target project/board must be verified before creation.
 - Tracker create-metadata endpoint or equivalent field source must confirm required field names.

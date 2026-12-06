@@ -21,12 +21,14 @@ Uses Jev (TypeSafe AI) to figure out how complex a task is, then hands off that 
 ## What it does (and doesn't do)
 
 **Does:**
+
 - Take a task description and classify it as routine, standard, or complex
 - Return the classification with probability scores and a brief explanation
 - Fail gracefully if the API is down or you don't have a key set up
 - Work with any AI agent — devin, cline, kilo, codex, whatever
 
 **Doesn't:**
+
 - Pick which model to use
 - Execute the task
 - Call agent-specific tools
@@ -61,6 +63,7 @@ The task description you pass is sent to TypeSafe's API for classification. Don'
 ```
 
 The fields:
+
 - `classification`: routine, standard, or complex (you can customize these)
 - `probability`: how confident Jev is about this classification
 - `confidence`: Jev's internal confidence score
@@ -91,6 +94,7 @@ chmod 600 ~/.config/task-complexity-classifier/.env
 ### Complexity classes
 
 By default it uses three classes:
+
 - **routine**: Simple stuff with clear steps
 - **standard**: Moderate complexity, needs some domain knowledge
 - **complex**: Hard stuff requiring deep reasoning or multiple domains
@@ -140,6 +144,7 @@ else:
 ## Optional work-router integration
 
 If you want `work-router` to consider complexity before routing, just include something like "Classify complexity before routing" in your request. Work-router will:
+
 1. Call this skill
 2. Use the result to pick a more appropriate skill (complex stuff might go to specialists)
 3. Fall back to normal routing if classification isn't available

@@ -16,11 +16,13 @@ metadata:
 Scan plans for risks backed by concrete evidence — not speculation.
 
 ## HARD-GATE
+
 - Every risk must cite specific evidence (task, requirement).
 - Do not flag everything high-risk; use likelihood/impact matrix honestly.
 - Provide at least one concrete mitigation per risk.
 
 ## Core Process
+
 1. Receive plan (tasks, tickets, PRD, sprint).
 2. Scan for six patterns: dependency chains, single points of failure, ambiguous requirements, external dependencies, capacity/resource issues, technical uncertainty.
 3. Classify each risk: Likelihood (High/Medium/Low), Impact (High/Medium/Low), Proximity (Immediate/Near-term/Future).
@@ -29,6 +31,7 @@ Scan plans for risks backed by concrete evidence — not speculation.
 6. Output risk register.
 
 ## Risk Patterns (six patterns)
+
 1. Dependency Chain (task B blocked by task A not done)
 2. Single Point of Failure (only one owner for critical item)
 3. Ambiguous Requirement (TBD, vague acceptance criteria)
@@ -37,11 +40,13 @@ Scan plans for risks backed by concrete evidence — not speculation.
 6. Technical Uncertainty (new tech, unproven integration, no spike)
 
 ## Output
+
 - Risk Register: ID | Risk | Likelihood | Impact | Proximity | Evidence | Mitigation | Owner
 - Summary counts by severity and proximity.
 - Top 3 risks with detailed mitigations (including owner).
 
 ## Integration
+
 - **estimate-tasks** — high-uncertainty tasks
 - `plan-tickets` — dependency risks after draft work-item breakdown
 - **generate-status-report** — include risk updates in stakeholder reports

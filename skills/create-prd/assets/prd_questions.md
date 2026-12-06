@@ -32,11 +32,10 @@ Use when the user’s prompt is **ambiguous**. In chat, ask the **smallest** set
    - Rollout strategy, feature flags, metrics to monitor post-rollout
 
 10. Risks & Mitigation
-   - Top 3 risks and proposed mitigations
+    - Top 3 risks and proposed mitigations
 
 11. Relevant Files / References
-   - Links to designs, API contracts, DB migrations, or related PRs
+    - Links to designs, API contracts, DB migrations, or related PRs
 
 12. Checklist
-   - Spec written, tasks generated, tests defined, docs updated, release notes
-
+    - Spec written, tasks generated, tests defined, docs updated, release notes

@@ -41,11 +41,13 @@ DO set a single, clear sprint goal that every selected ticket supports.
 ## Capacity Heuristics
 
 ### Theoretical Capacity
+
 - **Per person per day:** 6 productive hours.
 - **Sprint capacity:** `team_size × sprint_days × 6h × utilisation_factor`
 - **Utilisation factor:** 0.8 for stable teams; 0.6–0.7 for new or high-uncertainty teams.
 
 ### Velocity
+
 - **Rolling average:** Mean completed points across last 3–5 sprints; exclude disrupted sprints.
 - **No history:** Use `theoretical_capacity × 0.6` as a conservative baseline.
 - **Declining trend:** Use the most recent sprint's figure rather than the average.
