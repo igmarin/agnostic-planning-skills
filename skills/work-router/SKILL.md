@@ -23,7 +23,8 @@ Use a narrower domain skill from the active profile when one matches; otherwise 
 
 | Request | Select |
 |---|---|
-| Clarify a rough request or acceptance criteria | `requirements-clarifier` |
+| Decide whether a raw idea is worth building | `idea-preplan-interrogator` |
+| Clarify a decided request or acceptance criteria | `requirements-clarifier` |
 | Draft a product brief | `create-prd` |
 | Review a product brief | `review-prd` |
 | Rank a backlog | `prioritize-backlog` |

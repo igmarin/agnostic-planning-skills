@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- `candor` specialist skill: keeps replies honest for a whole session, with no praise, no invented objections, and no unchecked fact stated as checked. It is in no profile; install it by name.
+- `idea-preplan-interrogator` skill: questions a raw idea and writes a one-page pre-plan before requirements work starts. It is in the `foundation` profile and the `work-router` table.
 - `ruby-rails-rust` profile for using Ruby/Rails and Rust skills together.
 
 ### Changed

@@ -4,7 +4,7 @@
     "foundation": {
       "repositories": {
         "agnostic-planning-skills": [
-          "work-router", "requirements-clarifier",
+          "work-router", "idea-preplan-interrogator", "requirements-clarifier",
           "create-prd", "review-prd", "plan-tickets", "estimate-tasks",
           "prioritize-backlog", "plan-sprint", "create-retrospective",
           "identify-risks", "generate-status-report", "github-issue",

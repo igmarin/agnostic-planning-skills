@@ -9,8 +9,8 @@
     },
     {
       "title": "Requirements",
-      "description": "Clarify, create, and review product requirements.",
-      "skills": ["requirements-clarifier", "create-prd", "review-prd"]
+      "description": "Pressure-test an idea, then clarify, create, and review product requirements.",
+      "skills": ["idea-preplan-interrogator", "requirements-clarifier", "create-prd", "review-prd"]
     },
     {
       "title": "Planning",
@@ -24,8 +24,8 @@
     },
     {
       "title": "Specialists",
-      "description": "Optional independent-judgment and LLM integration cards.",
-      "skills": ["judgment-gate", "llm-judgment-layer", "task-complexity-classifier"]
+      "description": "Optional cards for honest replies, independent judgment, and LLM integration.",
+      "skills": ["candor", "judgment-gate", "llm-judgment-layer", "task-complexity-classifier"]
     }
   ]
 }

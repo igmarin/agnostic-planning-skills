@@ -86,6 +86,8 @@ def infer_task_intent(task, profile_name):
             return "Review a product brief"
         if re.search(r"\b(brief|prd)\b", task):
             return "Draft a product brief"
+        if re.search(r"\bidea\b", task) and re.search(r"\b(worth building|pressure-test|poke holes)\b", task):
+            return "Decide whether a raw idea is worth building"
     if profile_name in {"ruby-rails", "ruby-rails-rust"} and re.search(r"\brails\b", task):
         if re.search(r"\bmigration\b", task):
             return "Plan or review a Rails migration"

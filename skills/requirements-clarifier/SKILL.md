@@ -66,5 +66,6 @@ One-paragraph synthesis.
 
 ## Integration
 
+- **idea-preplan-interrogator** before clarification, when the idea itself is still undecided. When a pre-plan exists, copy its rejection criteria into Edge Cases & Constraints so `create-prd` and `review-prd` see them.
 - **create-prd** after clarification
 - The `product-owner` intent in `work-router` can focus discovery goals; `requirements-clarifier` owns the clarification output.
