@@ -57,6 +57,12 @@ Areas this feature will likely touch (no code — discovery only):
 - [Question 1 — owner / deadline if known]
 - [Question 2 — owner / deadline if known]
 
+## Document Rejection Criteria
+
+Include only when a pre-plan supplied them. Copy each one unchanged; `review-prd` checks this PRD against them.
+
+- [ ] [Check this PRD must pass.]
+
 ## Next Steps
 
 Recommended next step: **plan-tickets** — draft tracker-ready work items from the approved PRD. This does not create tracker issues.

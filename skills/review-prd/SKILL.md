@@ -24,7 +24,7 @@ Evaluate a PRD for quality — not agreement with a preferred solution.
 ## Core Process
 
 1. Receive the PRD.
-2. Apply the review checklist (completeness, testability, clarity, feasibility, scope, dependencies, edge cases).
+2. Apply the review checklist (completeness, testability, clarity, feasibility, scope, dependencies, edge cases). If the PRD has a Document Rejection Criteria section, check the PRD against each criterion; an unmet criterion is a Critical finding.
 3. Classify each finding as Critical, Suggestion, or Note.
 4. Produce a findings table with severity, evidence, and recommendation.
 5. Verdict: Approved / Approved with Suggestions / Needs Revision.

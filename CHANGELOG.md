@@ -14,6 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- A pre-plan's rejection criteria now reach the PRD: `requirements-clarifier` and `create-prd` carry them into a Document Rejection Criteria section, and `review-prd` treats an unmet one as a Critical finding.
+- `create-prd` saves to `tasks/` inside the workspace instead of `/tasks/` at the filesystem root.
 - Setup documentation now explains the shared Agent Skills directory and use across supported coding tools.
 - Clarified how to list the agent IDs accepted by `npx skills add`, how to remove a skill from agent directories, and what the classifier returns without a `TYPESAFE_API_KEY`.
 

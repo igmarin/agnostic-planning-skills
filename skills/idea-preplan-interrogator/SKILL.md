@@ -35,7 +35,7 @@ This skill decides whether an idea is worth specifying and what it is. When the 
    - **Narrow** when the constraints cannot hold the stated scope. Name the smaller scope that fits them.
    - **Proceed** otherwise.
 5. **Target and rejection criteria, one turn.** Skip this step on "Don't build". Ask which document the pre-plan feeds: a PRD, an ARD (Architecture Requirements Document), or deep research. In the same turn ask what would make the user reject that document. Turn each answer into a testable check: "be thorough" becomes "compares at least two options with cost and failure modes". If the user gives no criteria, write "Not defined" under Rejection Criteria.
-6. **Write the pre-plan.** Fill in the template and save it to `/tasks/preplan-<slug>.md` (kebab-case).
+6. **Write the pre-plan.** Fill in the template and save it to `tasks/preplan-<slug>.md` in the workspace (kebab-case), creating `tasks/` if it is missing.
 
 ### Coverage
 
@@ -57,7 +57,7 @@ This skill decides whether an idea is worth specifying and what it is. When the 
 Proceed | Narrow to <smaller scope> | Don't build. One sentence of reasoning taken from the user's answers.
 
 ### Brief
-Problem, user, hard constraints, non-goals, success measure.
+Problem, user, hard constraints, non-goals, success measure, worst failure and its cost. On a Narrow verdict, describe the narrowed scope.
 
 ### Open Risks and Unknowns
 - Uncovered coverage items and unresolved trade-offs.
@@ -72,7 +72,7 @@ Fill in Handoff by verdict and target:
 
 - **Don't build:** write "None".
 - **PRD:** name `requirements-clarifier` as the next skill, with this pre-plan as its input.
-- **ARD or deep research:** write a self-contained prompt, holding the brief and the rejection criteria, that the user can paste into a fresh session.
+- **ARD or deep research:** write a self-contained prompt that the user can paste into a fresh session. It holds the verdict, the scope in effect (the narrowed one on a Narrow verdict), the brief, and the rejection criteria.
 
 Keep the pre-plan to one page. It is not the PRD or the ARD.
 
@@ -81,12 +81,13 @@ Keep the pre-plan to one page. It is not the PRD or the ARD.
 Before saving the pre-plan:
 
 - [ ] The verdict is one of the three values and its reason comes from the user's answers.
-- [ ] Every coverage item is in the Brief or under Open Risks and Unknowns.
+- [ ] Every coverage item is in the Brief or under Open Risks and Unknowns, including the worst failure and its cost.
 - [ ] Every rejection criterion can be checked with yes or no, or the section says "Not defined".
-- [ ] The Handoff matches the verdict and the target.
+- [ ] The Handoff matches the verdict and the target, and a pasted prompt states the scope in effect.
 - [ ] The pre-plan fits on one page and contains no design.
 
 ## Integration
 
 - `requirements-clarifier` turns the pre-plan into user stories and acceptance criteria.
-- `create-prd` drafts the PRD after clarification.
+- `create-prd` drafts the PRD after clarification and keeps the rejection criteria in its Document Rejection Criteria section.
+- `review-prd` checks the PRD against those criteria.
