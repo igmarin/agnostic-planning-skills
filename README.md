@@ -73,6 +73,7 @@ Describe the task and the agent loads the skill that matches:
 
 | You ask | Skill that picks it up |
 |---|---|
+| "I have an idea for an export marketplace. Poke holes in it before I plan anything." | `idea-preplan-interrogator` |
 | "Users want 'better exports'. Figure out what that actually means." | `requirements-clarifier` |
 | "Write a PRD for CSV exports with filters." | `create-prd` |
 | "Turn this PRD into tickets with acceptance criteria." | `plan-tickets` (drafts only) |
@@ -98,7 +99,7 @@ A typical path from idea to sprint:
 flowchart TB
   subgraph define["1. Define"]
     direction LR
-    rc["requirements-clarifier"] --> prd["create-prd"] --> rp["review-prd"]
+    ipi["idea-preplan-interrogator"] --> rc["requirements-clarifier"] --> prd["create-prd"] --> rp["review-prd"]
   end
   subgraph plan["2. Plan"]
     direction LR
@@ -126,6 +127,7 @@ flowchart TB
 
 | Skill | What it does |
 |---|---|
+| `idea-preplan-interrogator` | Questions a raw idea and writes a one-page pre-plan with a verdict: proceed, narrow, or don't build. |
 | `requirements-clarifier` | Turns a vague request into scope, user stories and acceptance criteria. Writes no code. |
 | `create-prd` | Writes a product requirements document. Writes no code. |
 | `review-prd` | Checks a PRD for gaps, untestable requirements, unclear wording and feasibility. |
@@ -153,10 +155,11 @@ flowchart TB
 | Skill | What it does |
 |---|---|
 | `task-complexity-classifier` | Rates a task as routine, standard or complex using TypeSafe's Jev model. See the note below. |
+| `candor` | Keeps replies honest for a whole session: a position with its reason, the strongest real objection, and no fact stated as checked unless it was. |
 | `judgment-gate` | Structures a go/no-go or ranking decision as narrow questions answered independently. You keep the final call. |
 | `llm-judgment-layer` | Design guidance for adding LLM ranking or scoring to an app, where code keeps control and every failure falls back to a default. |
 
-`judgment-gate` and `llm-judgment-layer` aren't part of any profile. Install them by name when you need them.
+`candor`, `judgment-gate` and `llm-judgment-layer` aren't part of any profile. Install them by name when you need them.
 
 ### About `task-complexity-classifier`
 

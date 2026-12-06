@@ -81,6 +81,10 @@ def read_router_routes():
 
 def infer_task_intent(task, profile_name):
     task = task.lower()
+    # Every profile extends foundation; checked first so "before I write a PRD" stays an idea request.
+    reviews_prd = re.search(r"\b(review|audit)\b", task) and re.search(r"\b(brief|prd)\b", task)
+    if not reviews_prd and re.search(r"\bidea\b", task) and re.search(r"\b(worth building|pressure-test|poke holes)\b", task):
+        return "Decide whether a raw idea is worth building"
     if profile_name in {"foundation", "ruby-rails-rust"}:
         if re.search(r"\b(review|audit)\b", task) and re.search(r"\b(brief|prd)\b", task):
             return "Review a product brief"

@@ -24,12 +24,12 @@ metadata:
 
 1. Receive feature description.
 2. Clarify only if ambiguous — use up to 5 questions from [assets/prd_questions.md](./assets/prd_questions.md).
-3. Draft using [PRD_TEMPLATE.md](./PRD_TEMPLATE.md) section by section.
+3. Draft using [PRD_TEMPLATE.md](./PRD_TEMPLATE.md) section by section. If the input carries Document Rejection Criteria, copy them unchanged into the PRD section of that name; otherwise omit that section.
 4. Validate — present the PRD; request a decision on unresolved product scope before implementation.
 
 ## Output
 
-- Save to `/tasks/prd-<slug>.md` (kebab-case).
+- Save to `tasks/prd-<slug>.md` in the workspace (kebab-case), creating `tasks/` if it is missing.
 - Write requirements in natural language — no code.
 - Reuse prior approval when scope is unchanged; otherwise request the specific scope decision. After approval, use `plan-tickets` to draft tracker-ready work items.
 
