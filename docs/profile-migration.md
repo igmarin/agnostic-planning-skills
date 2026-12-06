@@ -30,7 +30,7 @@ For example, use `ruby-rails-rust` on a computer where you work in both stacks. 
 bash scripts/link-claude-skills.sh
 ```
 
-It links new skills, repairs links that point to a missing directory, and leaves alone anything it didn't create: your own copy of a skill, or a link to somewhere else. For those it prints the `mv` command to run if you want the profile version. Running it twice changes nothing.
+It links new skills and replaces any dangling link (one whose target no longer exists), including one you made. It keeps your own copy of a skill and any working link to somewhere else, and prints the `mv` command to run if you want the profile version. Running it twice changes nothing.
 
 ## Install with `npx skills`
 

@@ -52,7 +52,7 @@ Claude Code reads `~/.claude/skills`, not `~/.agents/skills`. If you use it, lin
 bash scripts/link-claude-skills.sh
 ```
 
-It never overwrites your own copy of a skill or a link to somewhere else; it tells you how to switch instead.
+It replaces dangling links, but never overwrites your own copy of a skill or a working link to somewhere else; for those it tells you how to switch.
 
 ### Option 2: `npx skills`, without cloning
 

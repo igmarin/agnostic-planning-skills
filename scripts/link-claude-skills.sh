@@ -2,8 +2,9 @@
 # Link installed profile skills into Claude Code's skills directory.
 #
 # setup-profile.sh installs to ~/.agents/skills, which Claude Code does not read.
-# This links each skill into ~/.claude/skills. It never overwrites a real directory
-# or a link that points somewhere else: it reports it and tells you how to switch.
+# This links each skill into ~/.claude/skills. A dangling link (its target no longer
+# exists) is replaced, even one you made. A real directory or a working link to
+# somewhere else is kept: the script reports it and prints how to switch.
 #
 # Usage: bash scripts/link-claude-skills.sh
 # Override locations with AGENTS_SKILLS_DIR and CLAUDE_SKILLS_DIR.
@@ -18,6 +19,10 @@ if [[ ! -d "$src_root" ]]; then
   exit 1
 fi
 mkdir -p "$dest_root"
+# Absolute paths, so link targets and the printed command work from any directory.
+src_root="$(cd "$src_root" && pwd)"
+dest_root="$(cd "$dest_root" && pwd)"
+script="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 
 kept=0
 for dir in "$src_root"/*/; do
@@ -36,10 +41,11 @@ for dir in "$src_root"/*/; do
   else
     kept=$((kept + 1))
     echo "kept     $name: $dest is your own copy or a link to somewhere else."
-    echo "         To use the profile version: mv \"$dest\" \"$dest.bak\" && bash $0"
+    printf '         To use the profile version: mv %q %q && AGENTS_SKILLS_DIR=%q CLAUDE_SKILLS_DIR=%q bash %q\n' \
+      "$dest" "$dest.bak" "$src_root" "$dest_root" "$script"
   fi
 done
 
 if [[ "$kept" -gt 0 ]]; then
-  echo "$kept skill(s) left as they were. Nothing was overwritten."
+  echo "$kept skill(s) left as they were."
 fi
