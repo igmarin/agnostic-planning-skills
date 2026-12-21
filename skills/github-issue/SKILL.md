@@ -3,10 +3,11 @@ name: github-issue
 type: atomic
 license: MIT
 description: >
-  Use when creating, updating, or closing GitHub issues, or moving
-  them on a project board when explicitly requested.
-  Trigger words: github issue, create issue, track issue, project
-  board, milestone.
+  Use when the user asks to create, update, or close a GitHub issue, or to
+  move one on a project board or milestone.
+metadata:
+  version: 1.2.0
+  user-invocable: "true"
 ---
 
 # GitHub Issue Management
@@ -65,5 +66,4 @@ For exact GraphQL queries and project board integration details, see [references
 
 | Skill | When to chain |
 |-------|---------------|
-| `plan-tickets` | Draft tickets before creating issues |
 | `plan-sprint` | After issues exist, select a sprint |

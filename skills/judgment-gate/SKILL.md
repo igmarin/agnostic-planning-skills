@@ -3,13 +3,12 @@ name: judgment-gate
 type: atomic
 license: MIT
 description: >
-  Use when a plan, backlog, or design needs a defensible go/no-go or
-  ranking and vibes are not enough. Frame narrow independently-answerable
-  questions, collect judgments independently, and let the human keep
-  policy. Trigger words: judgment, second opinion, independent review,
-  rank options, go/no-go, sanity check this plan.
+  Use when a written plan, backlog or design doc needs a go/no-go or a ranking
+  of options from independent judges, e.g. "go/no-go", "sanity check this
+  plan", "get independent judges on this"; not for a one-reply opinion
+  (candor), sprint ranking (plan-sprint), or code review (ship-gate).
 metadata:
-  version: 1.0.0
+  version: 1.2.0
   user-invocable: "true"
   output: Question set, independent verdicts, merged decision or escalation
   constraints: "Judgments inform; the human decides. At most two rounds."
@@ -17,9 +16,8 @@ metadata:
 
 # Judgment Gate
 
-Explicit independent judgment for planning decisions — the planning
-counterpart of `judgment-day` (which owns adversarial *code* review).
-Never run both on the same target.
+Explicit independent judgment for planning decisions. Code review
+belongs to `ship-gate`, not to this skill.
 
 ## HARD-GATE
 
@@ -76,6 +74,5 @@ terminal line: `DECISION: PROCEED ✅`, `DECISION: REVISE 🔁`, or
 
 | Skill | When to chain |
 |-------|---------------|
-| `review-prd` | Gate a PRD before `plan-tickets` drafts work items |
-| `prioritize-backlog` | Independent judgment on a ranking |
-| `llm-judgment-layer` | Same discipline applied inside an app |
+| `idea-preplan-interrogator` | Judge a contested pre-plan verdict |
+| `plan-sprint` | Independent judgment on a backlog ranking |

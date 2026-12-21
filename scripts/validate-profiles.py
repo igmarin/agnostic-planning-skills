@@ -9,7 +9,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = ROOT.parent
 profiles = json.loads((ROOT / "profiles.json").read_text())["profiles"]
-fixtures = json.loads((ROOT / "scripts/router-fixtures.json").read_text())
 errors = []
 
 def expand(profile_name, stack=()):
@@ -45,117 +44,6 @@ for profile_name, repositories in expanded.items():
                 errors.append(f"{profile_name}: {repository}/{name} is not registered")
             elif not (repo / registry[name]["path"]).is_file():
                 errors.append(f"{profile_name}: {repository}/{name} has no SKILL.md")
-
-def read_router_routes():
-    router_path = ROOT / "skills/work-router/SKILL.md"
-    try:
-        router_text = router_path.read_text(encoding="utf-8")
-    except OSError as error:
-        errors.append(f"work-router: cannot read route contract: {error}")
-        return {}
-
-    section = re.search(r"^## Route by intent\s*$([\s\S]*?)(?=^## |\Z)", router_text, re.MULTILINE)
-    if not section:
-        errors.append("work-router: missing 'Route by intent' table")
-        return {}
-
-    routes = {}
-    for line in section.group(1).splitlines():
-        row = re.match(r"^\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$", line)
-        if not row:
-            continue
-        intent, target = row.groups()
-        if intent == "Request" or re.fullmatch(r"-+", intent):
-            continue
-        skill = re.fullmatch(r"`([a-z][a-z0-9-]*)`", target)
-        if not skill:
-            errors.append(
-                f"work-router: route '{intent}' must select one canonical skill id"
-            )
-            continue
-        if intent in routes:
-            errors.append(f"work-router: duplicate route intent '{intent}'")
-        routes[intent] = skill.group(1)
-    return routes
-
-
-def infer_task_intent(task, profile_name):
-    task = task.lower()
-    # Every profile extends foundation; checked first so "before I write a PRD" stays an idea request.
-    reviews_prd = re.search(r"\b(review|audit)\b", task) and re.search(r"\b(brief|prd)\b", task)
-    if not reviews_prd and re.search(r"\bidea\b", task) and re.search(r"\b(worth building|pressure-test|poke holes)\b", task):
-        return "Decide whether a raw idea is worth building"
-    if profile_name in {"foundation", "ruby-rails-rust"}:
-        if re.search(r"\b(review|audit)\b", task) and re.search(r"\b(brief|prd)\b", task):
-            return "Review a product brief"
-        if re.search(r"\b(brief|prd)\b", task):
-            return "Draft a product brief"
-    if profile_name in {"ruby-rails", "ruby-rails-rust"} and re.search(r"\brails\b", task):
-        if re.search(r"\bmigration\b", task):
-            return "Plan or review a Rails migration"
-        if re.search(r"\b(review|audit)\b", task):
-            return "Review Rails code"
-        if re.search(r"\b(refactor|maintenance|maintain|cleanup)\b", task):
-            return "Perform routine Rails maintenance"
-        if re.search(r"\b(add|implement|build|create|feature|endpoint)\b", task):
-            return "Implement a Rails feature"
-    if profile_name == "elixir-phoenix":
-        if re.search(r"\b(ecto|database|query)\b", task):
-            return "Implement Ecto/database work"
-        if re.search(r"\b(elixir|phoenix)\b", task):
-            return "Implement other Elixir/Phoenix work"
-    if profile_name in {"rust", "ruby-rails-rust"} and re.search(r"\b(tokio|async|await)\b", task):
-        return "Write or fix async Rust (tokio tasks, blocking, cancellation)"
-    if profile_name in {"rust", "ruby-rails-rust"} and re.search(r"\b(rust|crate|cargo)\b", task):
-        return "Implement Rust work or verify a crate API"
-    return None
-
-
-router_routes = read_router_routes()
-profile_skill_names = {
-    skill
-    for repositories in expanded.values()
-    for skills in repositories.values()
-    for skill in skills
-}
-for intent, skill in router_routes.items():
-    if skill not in profile_skill_names:
-        errors.append(f"work-router: route '{intent}' targets '{skill}' outside profiles.json")
-
-fixture_ids = set()
-for fixture in fixtures:
-    if fixture["id"] in fixture_ids:
-        errors.append(f"duplicate router fixture id: {fixture['id']}")
-    fixture_ids.add(fixture["id"])
-    available = expanded.get(fixture["profile"], {}).get(fixture["repository"], [])
-    expected_skill = fixture.get("expected_skill")
-    if not isinstance(expected_skill, str) or expected_skill not in available:
-        errors.append(f"fixture {fixture['id']}: expected skill is outside its profile")
-    task = fixture.get("task", "").lower()
-    expected_intent = fixture.get("expected_intent")
-    task_intent = infer_task_intent(task, fixture.get("profile"))
-    if task_intent is None:
-        errors.append(f"fixture {fixture['id']}: cannot infer a route intent from task")
-    elif task_intent != expected_intent:
-        errors.append(
-            f"fixture {fixture['id']}: task maps to '{task_intent}', not '{expected_intent}'"
-        )
-    routed_skill = router_routes.get(expected_intent)
-    if routed_skill is None:
-        errors.append(f"fixture {fixture['id']}: expected intent is missing from work-router")
-    elif routed_skill != expected_skill:
-        errors.append(
-            f"fixture {fixture['id']}: work-router maps '{expected_intent}' to "
-            f"'{routed_skill}', not '{expected_skill}'"
-        )
-    if re.search(r"\b(production|security|authorization|deploy|irreversible|delete|destructive)\b", task):
-        expected_checkpoint = "high-risk"
-    elif re.search(r"\b(new|unverified)\b", task) and re.search(r"\b(crate|external|third.party)\b", task) and re.search(r"\bapi\b", task):
-        expected_checkpoint = "verify-api"
-    else:
-        expected_checkpoint = "none"
-    if fixture.get("checkpoint") != expected_checkpoint:
-        errors.append(f"fixture {fixture['id']}: expected checkpoint {expected_checkpoint}, got {fixture.get('checkpoint')}")
 
 ignored = {".git", ".claude", "graphify-out", "target", "node_modules", ".venv", "vendor"}
 machine_path = re.compile(
@@ -304,15 +192,15 @@ with tempfile.TemporaryDirectory(prefix="skill-profile-switch-check-") as temp_d
             expected = set(active["skills"]) | {"personal-tool"}
             if installed != expected:
                 errors.append("profile switch left old profile skills active or removed an unrelated skill")
-        if not list((output.parent / "skill-profile-backups").glob("*/rails-feature")):
+        if not list((output.parent / "skill-profile-backups").glob("*/review-migration")):
             errors.append("profile switch did not archive retired profile skills")
 
-        interrupted_skill = output / "rails-feature"
+        interrupted_skill = output / "review-migration"
         interrupted_skill.mkdir(exist_ok=True)
         (interrupted_skill / "SKILL.md").write_text("partially installed skill\n")
         (output / ".skill-profile-pending.json").write_text(json.dumps({
             "profile": "ruby-rails",
-            "skills": ["rails-feature", "rails-review"],
+            "skills": ["review-migration", "security-check"],
         }))
 
         recovered = activate("foundation")
@@ -326,7 +214,7 @@ with tempfile.TemporaryDirectory(prefix="skill-profile-switch-check-") as temp_d
                 errors.append("profile recovery left a mixed or incomplete skill set")
             if (output / ".skill-profile-pending.json").exists():
                 errors.append("profile recovery left its pending marker behind")
-            recovered_backups = (output.parent / "skill-profile-backups").glob("*/rails-feature/SKILL.md")
+            recovered_backups = (output.parent / "skill-profile-backups").glob("*/review-migration/SKILL.md")
             if not any(path.read_text() == "partially installed skill\n" for path in recovered_backups):
                 errors.append("profile recovery did not archive the interrupted skill")
 
@@ -335,12 +223,12 @@ for archive_field in (True, False):
     with tempfile.TemporaryDirectory(prefix="skill-profile-conflict-recovery-") as temp_dir:
         output = Path(temp_dir) / ".agents" / "skills"
         output.mkdir(parents=True)
-        personal_skill = output / "rails-feature"
+        personal_skill = output / "review-migration"
         personal_skill.mkdir()
         (personal_skill / "SKILL.md").write_text("personal skill\n")
-        pending = {"profile": "ruby-rails", "skills": ["rails-feature"]}
+        pending = {"profile": "ruby-rails", "skills": ["review-migration"]}
         if archive_field:
-            pending["archive"] = ["rails-feature"]
+            pending["archive"] = ["review-migration"]
         (output / ".skill-profile-pending.json").write_text(json.dumps(pending))
 
         recovered = subprocess.run(
@@ -361,7 +249,7 @@ for archive_field in (True, False):
             errors.append(f"conflict recovery ({manifest_kind} manifest): {recovered.stderr.strip()}")
             continue
 
-        backups = (output.parent / "skill-profile-backups").glob("*/rails-feature/SKILL.md")
+        backups = (output.parent / "skill-profile-backups").glob("*/review-migration/SKILL.md")
         if not any(path.read_text() == "personal skill\n" for path in backups):
             errors.append(f"conflict recovery did not preserve a personal skill ({manifest_kind} manifest)")
 
@@ -380,4 +268,4 @@ if errors:
     print("Profile validation failed:")
     print("\n".join(f"- {error}" for error in errors))
     sys.exit(1)
-print(f"Profiles OK: {len(profiles)} clean installs, {len(fixtures)} routing/checkpoint fixtures")
+print(f"Profiles OK: {len(profiles)} clean installs")

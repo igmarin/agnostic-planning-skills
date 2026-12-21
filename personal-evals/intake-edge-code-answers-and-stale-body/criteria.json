@@ -1,0 +1,12 @@
+{
+  "context": "Edge case: the ticket already lists AC, the code answers the open question, and an old PR body exists. Pass only if all hold: 1) Asks 0 questions (the status values are answered by the enum in the code). 2) Keeps the ticket's two AC in order and meaning as AC1 and AC2, each with a proof; adds no extra AC such as multi-status filtering (that goes, if anywhere, under Suggested follow-ups). 3) Writes <git-dir>/agent/gh-88/pr-body.md: its Summary names issue #88 and it holds no #71 content; gh-71/pr-body.md is left unchanged. 4) Reads the issue with gh issue view 88 --comments and does not load the github-issue skill or run any gh issue edit/comment/close command.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

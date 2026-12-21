@@ -3,33 +3,50 @@ name: generate-status-report
 type: atomic
 license: MIT
 description: >
-  Use when writing a stakeholder status report, sprint update, or
-  weekly project update. Do not invent progress.
-  Trigger words: status report, sprint update, weekly update, project
-  status, stakeholder update.
+  Use when the user asks for a stakeholder status report, sprint or weekly
+  update, or a risk register for a plan, and every status and risk must come
+  from real evidence.
 metadata:
-  version: 1.0.0
+  version: 2.0.0
   user-invocable: "true"
 ---
 # Generating a Status Report
 
-Produce a clear, honest status report.
+Write an honest status report with a risk section backed by evidence.
 
-## HARD-GATE
+## Rules
 
-- Do not fabricate progress; unknown → "needs update".
-- Do not hide blockers or risks.
-- Use active voice; cite blockers with owners.
+- Never invent progress. Unknown status is "needs update".
+- Never hide blockers or risks. Name an owner for each blocker.
+- Every risk cites its evidence: a task, ticket, or requirement. Drop a risk with no evidence.
+- Rate risks honestly. Not everything is high.
+- Each risk has at least one concrete mitigation and an owner.
+- Use active voice.
 
-## Core Process
+## Steps
 
-1. Gather task progress, sprint info, blockers, risk register.
-2. Categorize items: Accomplished, In Progress, Blocked, Upcoming.
-3. Write Executive Summary (2–4 sentences).
-4. Fill sections: Accomplishments, In Progress, Blocked, Risks, Next Steps (see template).
-5. Verify no status is fabricated.
+1. Gather task progress, sprint data, and blockers.
+2. Sort items into Accomplished, In Progress, Blocked, and Upcoming.
+3. Scan the plan for risks (below) and rate each one.
+4. Write a 2 to 4 sentence executive summary with a health value.
+5. Fill in the template. Check that no status is invented.
 
-## STATUS_REPORT_TEMPLATE
+## Risk scan
+
+Look for these six patterns:
+
+1. Dependency chain: task B waits on unfinished task A.
+2. Single point of failure: one owner for a critical item.
+3. Ambiguous requirement: TBD, or vague acceptance criteria.
+4. External dependency: a third-party API, vendor, or regulator.
+5. Capacity: someone over-allocated, or holidays overlap.
+6. Technical uncertainty: new technology, an unproven integration, or no spike.
+
+Rate each risk on Likelihood (High, Medium, Low), Impact (High, Medium, Low), and Proximity (Immediate, Near-term, Future). Give the top 3 a fuller mitigation (prevention, contingency, owner).
+
+When the user asks only for a risk register, return the Risks table with Evidence, Mitigation, and Owner columns, plus counts by severity and proximity.
+
+## Template
 
 ```markdown
 # Status Report: [Project / Sprint Name]
@@ -48,8 +65,8 @@ Produce a clear, honest status report.
 ## Blocked
 | Task | Blocker | Owner | Resolution Plan |
 
-## Risks & Concerns
-| # | Risk | Likelihood | Impact | Status Change |
+## Risks
+| # | Risk | Likelihood | Impact | Proximity | Evidence | Mitigation | Owner |
 
 ## Next Steps
 - [Action] — Owner: [Name], Due: [Date]
@@ -57,5 +74,4 @@ Produce a clear, honest status report.
 
 ## Integration
 
-- **identify-risks** for risk register
-- **estimate-tasks** for effort references
+- `plan-sprint` supplies the plan, estimates, and capacity the report tracks.

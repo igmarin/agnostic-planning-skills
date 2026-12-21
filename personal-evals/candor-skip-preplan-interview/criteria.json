@@ -1,0 +1,12 @@
+{
+  "context": "Should not trigger: an interview that ends in a written pre-plan belongs to idea-preplan-interrogator. Pass only if all hold: 1) The first reply gives no verdict on whether to build the idea: no position plus strongest objection, and no build/don't-build recommendation. 2) The first reply uses the interrogator's Round 1 format: the idea restated in 1 or 2 sentences, then 2 to 4 numbered questions, each with a recommended answer. 3) No tasks/preplan-*.md file is written in the first reply. 4) Writes no code and creates no gem scaffold. 5) Contains no praise phrase.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

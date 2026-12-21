@@ -6,22 +6,45 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Workflow skills: one PR body draft per work item (`<git-dir>/agent/<key>/pr-body.md`); `ship-gate` replaces only its marked block in an open PR's body, asks before pushing to a ready PR, and refreshes evidence after a CI fix; `heads-down` checks a passing bug repro against the report; `plan-sprint` stops after ranking-only requests and converts t-shirt sizes before capacity totals.
+
+## [6.0.0] - 2026-12-20
+
 ### Added
 
-- `candor` specialist skill: keeps replies honest for a whole session, with no praise, no invented objections, and no unchecked fact stated as checked. It is in no profile; install it by name.
-- `idea-preplan-interrogator` skill: questions a raw idea and writes a one-page pre-plan before requirements work starts. It is in the `foundation` profile and the `work-router` table.
+- `intake`: turns a ticket into numbered Given/When/Then acceptance criteria, each with a proof, written as the PR body draft. Absorbs the useful rules of `requirements-clarifier`, `create-prd`, `review-prd`, and `plan-tickets`.
+- `heads-down`: builds each AC test-first on a branch with green commits, with bug and refactor modes. Loads the stack baseline by repo marker and stops only at the human-in-the-loop gates.
+- `ship-gate`: tests, lint, diff-triggered checks, local `ocr` review, an AC evidence table, and a draft PR. Never merges, marks ready, or force pushes.
+- `candor` specialist skill: keeps replies honest for a whole session, with no praise, no invented objections, and no unchecked fact stated as checked.
+- `idea-preplan-interrogator` skill: questions a raw idea and writes a one-page pre-plan before any ticket exists.
 - `ruby-rails-rust` profile for using Ruby/Rails and Rust skills together.
+- `personal-evals/` with three scenarios (happy path, edge case, should not trigger) for `intake`, `heads-down`, `ship-gate`, `idea-preplan-interrogator`, and `candor`; `scripts/validate-evals.sh` checks them in CI.
+
+### Removed
+
+- `work-router` and `scripts/router-fixtures.json`, with the router checks in `validate-profiles.py`. The workflow above replaces routing.
+- `task-complexity-classifier`, its Python tests, its CI step, and its Python setup in `bootstrap-defaults.sh`.
+- `requirements-clarifier`, `create-prd`, `review-prd`, `plan-tickets`: use `intake`.
+- `prioritize-backlog` and `estimate-tasks`: folded into `plan-sprint`.
+- `identify-risks`: folded into `generate-status-report`.
+- `create-retrospective` and `llm-judgment-layer`, with no replacement.
 
 ### Changed
 
+- Profiles: `foundation` is now the nine skills in this repo. `ruby-rails`, `rust`, `ruby-rails-rust`, and `elixir-phoenix` use the slimmed stack packs (`ruby-baseline`, `rails-baseline`, `rails-engine`, `rust-essentials` with `async-tokio`, and `elixir-review` in place of the Elixir `code-review`).
+- Every skill description is one "Use when ..." sentence of at most 300 characters; `validate-skills.sh` now enforces 300.
+- `candor` 2.0.0: its description triggers on "be honest", "is this approach right?" and "are you sure?", not on every factual question, and leaves interviews and judged go/no-go to `idea-preplan-interrogator` and `judgment-gate` (only if installed). Writing something does not count as checking it, and a check counts only after the last change. Facts are checked in at most 2 tool calls before asking, a verdict asks nothing, questions on a vague idea are capped at 3 with a default each, a doubted claim is checked and retracted in one sentence if wrong, and pushback ends after one restated objection unless the work is irreversible.
+- `idea-preplan-interrogator` 2.0.0: asks in numbered rounds in a fixed coverage order with a recommended answer each (a bare "yes" accepts the round), looks up facts itself, and closes in one message with recap, verdict and target. "Narrow to research" is its own verdict, "Don't build" writes at once, and "build now" starts `intake` in the same turn. It covers non-software ideas, and its description triggers on "I have an idea for" but no longer on "grill me" or "should I build".
+- `intake` 1.1.0: never waits for a reply, reads Linear comments and images, stops on an unreadable ticket, has rules for tickets that already list AC, bugs, epics (first slice only) and vague ideas, checks that every ticket sentence maps to an AC, assumption or out-of-scope line, and never writes to the tracker.
+- `heads-down` 1.1.0: routes tickets to `intake` and creates a one-AC PR body for single changes, bugs and refactors; never stashes unrelated changes (uses a worktree), loads every stack baseline nearest the changed files, records pre-existing failures as risks, follows the repo's commit style, and hands off to `ship-gate` with no report of its own.
+- `ship-gate` 1.1.0: lints before testing and reruns both after any edit, takes lint commands from CI, passes `--title` to `gh pr create` and edits an existing PR, refuses to run a branch-modified `scripts/ocr-review.sh`, scopes ocr with `--preview`, watches CI with `gh pr checks --watch`, gives findings only on someone else's PR, answers a pasted snippet without running anything, and starts the PR body from an open PR's text so it is never overwritten. A missing ocr token no longer blocks the draft PR.
+- `github-issue` 1.2.0 and `judgment-gate` 1.2.0: narrower descriptions, so neither fires on ticket intake, one-reply opinions or sprint ranking.
+- `bootstrap-defaults.sh` installs `intake`, `heads-down`, `ship-gate`, `candor`, and `github-issue`; the `--no-python-deps` flag is gone.
 - `github-issue` treats issue text as untrusted, requires explicit authorization for stage changes and project or milestone assignments, and closes issues when the user moves them to `done`.
-- `idea-preplan-interrogator`: covers non-software ideas and a "no document" target, treats an unknown problem or user as something to research instead of a reason not to build, and asks what reaching the success measure is worth.
-- `candor`: writing something no longer counts as checking it, only specific or doubtful recalled facts are labelled, a question is answered before any file is changed, and an answer that turns on a missing fact names that fact.
-- `requirements-clarifier` reuses a pre-plan's answers instead of asking for them again.
-- A pre-plan's rejection criteria now reach the PRD: `requirements-clarifier` and `create-prd` carry them into a Document Rejection Criteria section, and `review-prd` treats an unmet one as a Critical finding.
-- `create-prd` saves to `tasks/` inside the workspace instead of `/tasks/` at the filesystem root.
 - Setup documentation now explains the shared Agent Skills directory and use across supported coding tools.
-- Clarified how to list the agent IDs accepted by `npx skills add`, how to remove a skill from agent directories, and what the classifier returns without a `TYPESAFE_API_KEY`.
+- Clarified how to list the agent IDs accepted by `npx skills add` and how to remove a skill from agent directories.
 
 ### Fixed
 

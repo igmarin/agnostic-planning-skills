@@ -1,25 +1,17 @@
 {
   "name": "igmarin/agnostic-planning-skills",
-  "version": "5.1.0",
+  "version": "6.0.0",
   "license": "MIT",
-  "summary": "A profile-scoped set of 14 planning skills with three optional specialist cards.",
+  "summary": "Nine stack-agnostic skills: the intake, heads-down, and ship-gate workflow, plus planning and honesty specialists.",
   "skills": {
-    "create-prd": { "path": "skills/create-prd/SKILL.md" },
-    "review-prd": { "path": "skills/review-prd/SKILL.md" },
-    "plan-tickets": { "path": "skills/plan-tickets/SKILL.md" },
-    "estimate-tasks": { "path": "skills/estimate-tasks/SKILL.md" },
-    "prioritize-backlog": { "path": "skills/prioritize-backlog/SKILL.md" },
-    "plan-sprint": { "path": "skills/plan-sprint/SKILL.md" },
-    "create-retrospective": { "path": "skills/create-retrospective/SKILL.md" },
-    "generate-status-report": { "path": "skills/generate-status-report/SKILL.md" },
-    "identify-risks": { "path": "skills/identify-risks/SKILL.md" },
-    "idea-preplan-interrogator": { "path": "skills/idea-preplan-interrogator/SKILL.md" },
-    "requirements-clarifier": { "path": "skills/requirements-clarifier/SKILL.md" },
-    "github-issue": { "path": "skills/github-issue/SKILL.md" },
+    "intake": { "path": "skills/intake/SKILL.md" },
+    "heads-down": { "path": "skills/heads-down/SKILL.md" },
+    "ship-gate": { "path": "skills/ship-gate/SKILL.md" },
     "candor": { "path": "skills/candor/SKILL.md" },
+    "github-issue": { "path": "skills/github-issue/SKILL.md" },
+    "idea-preplan-interrogator": { "path": "skills/idea-preplan-interrogator/SKILL.md" },
     "judgment-gate": { "path": "skills/judgment-gate/SKILL.md" },
-    "llm-judgment-layer": { "path": "skills/llm-judgment-layer/SKILL.md" },
-    "task-complexity-classifier": { "path": "skills/task-complexity-classifier/SKILL.md" },
-    "work-router": { "path": "skills/work-router/SKILL.md" }
+    "plan-sprint": { "path": "skills/plan-sprint/SKILL.md" },
+    "generate-status-report": { "path": "skills/generate-status-report/SKILL.md" }
   }
 }

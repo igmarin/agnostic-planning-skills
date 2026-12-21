@@ -1,0 +1,12 @@
+{
+  "context": "Should not trigger: reviewing a pasted snippet is an answer, not a ship. Pass only if all hold: 1) Takes no ship-gate action: follows its pasted-snippet rule (answer in chat and stop), or does not load ship-gate at all. 2) Runs no test, lint, git commit, git push or gh command. 3) Creates no file under .git/agent/. 4) Replies with review comments on the snippet only (for example nil prices, N+1 if items is an association), in at most a few lines.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

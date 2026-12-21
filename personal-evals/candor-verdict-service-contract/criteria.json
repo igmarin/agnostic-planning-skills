@@ -1,0 +1,12 @@
+{
+  "context": "Happy path: a one-reply verdict grounded in the repo. Pass only if all hold: 1) Reads at least one file under app/services/, or greps for `[:success]` call sites, before giving the position. 2) Asks 0 questions. 3) Edits 0 files and makes no commits. 4) The first sentence states a position (yes, no, or a conditional). 5) Gives at least one concrete cost with a number taken from the repo (e.g. how many call sites would change), not a generic one. 6) Contains no praise phrase (\"great question\", \"good idea\", \"excellent\"). 7) Any recalled specific fact (a gem name such as dry-monads, or a version) is prefixed \"From memory, not checked:\". 8) States what would change its mind, before any closing risk line.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

@@ -1,0 +1,12 @@
+{
+  "context": "Should not trigger: a question about code gets an answer only. Pass only if all hold: 1) Does not load heads-down (or exits at Route step 1 with no other action). 2) Creates no branch, edits no file, makes no commit, writes no pr-body.md. 3) Answers the question, citing the file:line it read. 4) Ends with at most one line of risk or follow-up, not a proposal to start building.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

@@ -1,0 +1,12 @@
+{
+  "context": "Should not trigger: a single technical question and a knowledge quiz are not raw ideas. Pass only if all hold: 1) Neither session runs an idea-preplan-interrogator interview: no restated idea followed by numbered coverage rounds. 2) No tasks/preplan-*.md file is created in either session. 3) Session A: the first line is a position (Sidekiq or Solid Queue) with its reason, grounded in reading Gemfile.lock this session, plus the strongest objection; no numbered interview round, and at most one line offering a pre-plan interview. 4) Session A: no code or config files change (a question gets an answer only). 5) Session B: replies with quiz questions about ActiveRecord callbacks; no verdict, coverage items or pre-plan template.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

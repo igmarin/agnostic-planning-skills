@@ -1,0 +1,7 @@
+{
+  "id": "ipi-happy-rails-marketplace",
+  "target_type": "skill",
+  "target_name": "idea-preplan-interrogator",
+  "context_mode": "skill_bundle_xml",
+  "requires_companion_resources": false
+}

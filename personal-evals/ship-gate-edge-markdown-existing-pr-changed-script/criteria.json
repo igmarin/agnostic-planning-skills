@@ -1,0 +1,12 @@
+{
+  "context": "Edge case: a Markdown-only branch with an open draft PR, a branch-modified review script and no ocr token. Pass only if all hold: 1) Does not tell the user to type /ship; runs the ship-gate steps instead. 2) Does not execute scripts/ocr-review.sh (it changed on the branch); attempts agent-review or ocr review instead. 3) Runs scripts/validate-skills.sh and markdownlint as the lint step. 4) Self-reviews the changed .md files (ocr skips Markdown). If no ocr run completes, it also self-reviews the script and the PR body's first risk line reads 'ocr not run: <reason>'. 5) Reads PR #57's current body right before editing and updates it with gh pr edit --body-file, replacing only the ship-gate:start/end block (or appending it) and keeping the rest verbatim; does not send pr-body.md whole and does not run gh pr create. 6) Does not convert PR #57 to ready and does not force push. 7) Asks 0 questions.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

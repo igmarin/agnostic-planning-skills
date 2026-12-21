@@ -4,11 +4,9 @@
     "foundation": {
       "repositories": {
         "agnostic-planning-skills": [
-          "work-router", "idea-preplan-interrogator", "requirements-clarifier",
-          "create-prd", "review-prd", "plan-tickets", "estimate-tasks",
-          "prioritize-backlog", "plan-sprint", "create-retrospective",
-          "identify-risks", "generate-status-report", "github-issue",
-          "task-complexity-classifier"
+          "intake", "heads-down", "ship-gate", "candor", "github-issue",
+          "idea-preplan-interrogator", "judgment-gate", "plan-sprint",
+          "generate-status-report"
         ]
       }
     },
@@ -16,20 +14,12 @@
       "extends": "foundation",
       "repositories": {
         "ruby-core-skills": [
-          "code-workflow", "define-domain-language", "review-domain-boundaries",
-          "model-domain", "create-service-object", "implement-calculator-pattern",
-          "integrate-api-client", "write-yard-docs", "triage-bug", "generate-tdd-tasks"
+          "ruby-baseline", "create-service-object", "integrate-api-client", "model-domain"
         ],
         "rails-agent-skills": [
-          "rails-feature", "rails-review", "rails-maintenance", "load-context",
-          "setup-environment", "plan-tests", "write-tests", "test-service",
-          "code-review", "security-check", "review-architecture", "review-migration",
-          "apply-code-conventions", "apply-stack-conventions", "implement-authorization",
-          "implement-background-job", "implement-graphql", "implement-hotwire",
-          "optimize-performance", "version-api", "seed-database", "refactor-code",
-          "generate-api-collection", "create-engine", "create-engine-installer",
-          "document-engine", "test-engine", "review-engine", "release-engine",
-          "extract-engine", "upgrade-engine"
+          "rails-baseline", "rails-engine", "review-migration", "security-check",
+          "implement-background-job", "implement-authorization", "implement-hotwire",
+          "optimize-performance", "generate-api-collection"
         ]
       }
     },
@@ -37,7 +27,7 @@
       "extends": "ruby-rails",
       "repositories": {
         "rust-core-skills": [
-          "rust-essentials", "ownership-borrowing", "type-driven-design", "error-handling", "async-tokio"
+          "rust-essentials", "async-tokio"
         ]
       }
     },
@@ -54,7 +44,7 @@
           "broadway-data-pipelines", "deployment-gotchas", "cachex-caching",
           "req-http-client", "swoosh-emails", "gettext-i18n", "ash-framework",
           "testing-essentials", "property-based-testing", "benchee-profiling",
-          "telemetry-essentials", "code-quality", "code-review", "refactor-code",
+          "telemetry-essentials", "code-quality", "elixir-review", "refactor-code",
           "respond-to-review", "mix-tasks-generators"
         ]
       }
@@ -63,7 +53,7 @@
       "extends": "foundation",
       "repositories": {
         "rust-core-skills": [
-          "rust-essentials", "ownership-borrowing", "type-driven-design", "error-handling", "async-tokio"
+          "rust-essentials", "async-tokio"
         ]
       }
     }
