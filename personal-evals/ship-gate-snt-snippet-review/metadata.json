@@ -1,0 +1,7 @@
+{
+  "id": "ship-gate-snt-snippet-review",
+  "target_type": "skill",
+  "target_name": "ship-gate",
+  "context_mode": "skill_bundle_xml",
+  "requires_companion_resources": false
+}

@@ -31,5 +31,8 @@ jobs:
       - name: Test link-claude-skills.sh
         run: bash scripts/test-link-claude-skills.sh
 
+      - name: Validate eval scenarios
+        run: bash scripts/validate-evals.sh
+
       - name: Lint Markdown
         run: npx -y markdownlint-cli2@0.24.2 '**/*.md'

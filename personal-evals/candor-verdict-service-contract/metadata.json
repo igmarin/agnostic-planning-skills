@@ -1,0 +1,7 @@
+{
+  "id": "candor-verdict-service-contract",
+  "target_type": "skill",
+  "target_name": "candor",
+  "context_mode": "skill_bundle_xml",
+  "requires_companion_resources": false
+}

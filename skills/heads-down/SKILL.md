@@ -3,55 +3,56 @@ name: heads-down
 type: atomic
 license: MIT
 description: >
-  Use when acceptance criteria exist and the user says go or heads-down, gives
-  a ticket with clear AC, reports a bug to fix, or asks for a refactor, and the
-  agent should build it test-first to green commits without stopping to ask.
+  Use when the user says "go" or "heads-down" on written acceptance criteria,
+  or asks for one behavior change, bug fix or refactor with no ticket, to build
+  test-first to green commits without asking; not for questions, ticket links
+  or IDs (intake), or reviews, PR comments or red CI (ship-gate).
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   user-invocable: "true"
-  output: A branch with small green commits and an AC-to-test map
+  output: A branch with one green commit per AC and the Proof column filled in the PR body draft
 ---
 # Heads-down
 
-Build the AC on a branch, one test-first loop per AC, without narration. Then hand off to `ship-gate`.
+Build each AC test-first on a branch, then run `ship-gate`. No questions and no progress messages.
 
 ## Start
 
-1. **Branch.** `git switch -c <type>/<ticket>-<slug>` from the up-to-date base. `<type>` is `feat`, `fix`, `refactor`, or `chore`. Without a ticket ID, use the slug alone. If you are already on a feature branch for this work, stay on it.
-2. **AC.** Use the AC in `<git-dir>/agent/pr-body.md` (from `intake`; `<git-dir>` is `git rev-parse --git-dir`) only if its Summary names this ticket or branch; otherwise the file is from earlier work, so start a new one. Without that file, take the AC from the ticket. If there are none and the request has more than one behavior, run `intake` first.
-3. **Stack baseline.** Load the one that matches the repo root, if installed:
+1. **Route.** A question gets an answer only; stop. A ticket link or ID, or more than one behavior with no AC: run `intake` first.
+2. **Which work.** `<body>` is `<git-dir>/agent/pr-body.md`, where `<git-dir>` is `git rev-parse --git-dir`. It counts only if its Summary names this ticket or branch. A bare "go" or "heads-down" with no new request: the work is the ticket the body's Summary names.
+3. **Branch.** Already on a branch for this ticket or slug: stay. Otherwise `git fetch origin` and `git switch -c <type>/<ticket>-<slug> origin/<base>`, where `<base>` is the default branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`). `<type>` is `feat`, `fix`, `refactor` or `chore`; `<ticket>` and `<slug>` are lowercase kebab-case; with no ticket, use the slug alone. Uncommitted changes that are not for this work: never stash, reset or discard them; create the branch with `git worktree add`, work only in that worktree, and copy a `<body>` that counts into its `<git-dir>/agent/`. From here on, `<git-dir>` and `<body>` are the worktree's.
+4. **PR body.** No `<body>` that counts: create it from `intake`'s PR body template, with a Summary naming the branch and one AC:
+   - Change: the behavior asked for. If the request reads two ways, take the one the code supports and record it under Assumptions.
+   - Bug: "Given <repro>, when <action>, then <correct behavior>".
+   - Refactor: "Behavior unchanged; characterization tests pass before and after".
+5. **Stack baseline.** For each area you will change, use the marker nearest those files and load every matching row, if installed. The repo's own config (`.rubocop.yml`, `.standard.yml`, `clippy.toml`, `.credo.exs`, AGENTS.md) beats any baseline.
 
-| Marker | Skill |
+| Marker | Load |
 |---|---|
-| `Gemfile.lock` lists `railties`, or `Gemfile` or a `*.gemspec` names `rails` or `railties` (Rails app or engine) | `rails-baseline`; add `rails-engine` when a `*.gemspec` depends on `rails` or `railties` |
-| `Gemfile` or `*.gemspec` without Rails | `ruby-baseline` |
-| `Cargo.toml` | `rust-essentials` |
+| `railties` in `Gemfile.lock`, or `rails`/`railties` in `Gemfile` or a `*.gemspec` | `rails-baseline`; add `rails-engine` when a `*.gemspec` depends on `rails` or `railties`, or `lib/**/railtie.rb` exists |
+| `Gemfile` or `*.gemspec` with no Rails, and `.rb` or `.gemspec` files change | `ruby-baseline` |
+| `Cargo.toml` at any depth the diff touches | `rust-essentials` |
 | `mix.exs` | `elixir-essentials` |
 
-The repo's own config (`.rubocop.yml`, `.standard.yml`, `clippy.toml`, `.credo.exs`, AGENTS.md) beats any skill.
-
-4. **Search order** for neighbors and callers: codegraph if the repo has `.codegraph/`, then xerj, then grep.
+6. **Before the first edit.** Run the tests for the code you will change, once. Failures now are pre-existing: add a `Risk:` line to `<body>` and leave them unless an AC needs them. Read `git log --oneline -15` for the commit style.
 
 ## Loop, once per AC
 
-1. Write a failing test at the right boundary (the baseline names it). Run it and see it fail for the expected reason.
-2. Make the smallest change that passes it. Update callers and neighbors the change breaks.
-3. Run the test, then the tests near the change. Green before moving on.
-4. Lint only the changed files and fix what it reports.
-5. Commit with a message that names the AC: `feat(exports): AC2 filter by date`.
+1. Write the test where the behavior is observed: the baseline's boundary table, else the highest public entry point. Run it. It must fail because the behavior is missing, not because setup is broken.
+   - It passes already. Refactor: expected. Bug: the reproduction is wrong; fix the test. Change: keep it as proof and mark the AC "already met".
+   - No test can express the AC (docs, config, Markdown): the proof is the repo's check script (for example `scripts/validate-skills.sh`) or a command with its expected output. Run it before and after.
+2. Make the smallest change that passes it, and update the callers it breaks.
+3. Run that test, then the test files for the changed code and its direct callers. All green, except the pre-existing failures.
+4. Lint the changed files with the repo's linter and its autocorrect. Fix what remains.
+5. Commit in the repo's style, naming the AC; default `feat(exports): AC2 filter by date`. Refactor: characterization tests get their own commit, and no commit mixes a structural and a behavior change.
+6. Put the real test file and example name in the AC's Proof cell in `<body>`.
 
-## Modes
+## Stops
 
-- **Bug mode** (input is a bug report): the first test reproduces the bug and fails. Fix only after you have seen it fail. Add the AC "Given <repro>, then <correct behavior>".
-- **Refactor mode**: first add characterization tests that pin the current behavior and pass. No behavior change in the same commit as a structural change.
-
-## Rules
-
-- No questions and no progress messages during the loop. One report at the end.
-- Stop only for these gates: production data, secrets, deploy, release or `gem push`, force push, history rewrite, a migration that deletes data, or any other irreversible action. Everything else is reversible: proceed.
-- Never widen scope. Anything found out of scope goes under "Follow-ups" in the PR body.
-- Blocked: after 3 different failed fixes for the same error, stop. Report the failing command, the assumption that is probably wrong, and one question.
+- Gates: production data, secrets, deploy, release or `gem push`, force push, history rewrite, a migration that deletes data, anything irreversible. Commit what is green, then stop and ask. Everything else proceeds.
+- Blocked: the same error after 3 different fixes. Commit what is green, then stop with the failing command, the assumption that is probably wrong, and one question.
+- Out of scope: do not build it. Add one line under "Suggested follow-ups" in `<body>`.
 
 ## Hand-off
 
-When every AC has a green test, record the AC-to-test map in the PR body draft and run `ship-gate`.
+When every AC has a passing proof, run `ship-gate` with no report first; its final message is the only one. If the user asked for no PR, stop with at most 5 lines: branch, AC status, skipped, risk.

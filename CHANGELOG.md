@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `candor` specialist skill: keeps replies honest for a whole session, with no praise, no invented objections, and no unchecked fact stated as checked.
 - `idea-preplan-interrogator` skill: questions a raw idea and writes a one-page pre-plan before any ticket exists.
 - `ruby-rails-rust` profile for using Ruby/Rails and Rust skills together.
+- `personal-evals/` with three scenarios (happy path, edge case, should not trigger) for `intake`, `heads-down`, `ship-gate`, `idea-preplan-interrogator`, and `candor`; `scripts/validate-evals.sh` checks them in CI.
 
 ### Removed
 
@@ -30,11 +31,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Profiles: `foundation` is now the nine skills in this repo. `ruby-rails`, `rust`, `ruby-rails-rust`, and `elixir-phoenix` use the slimmed stack packs (`ruby-baseline`, `rails-baseline`, `rails-engine`, `rust-essentials` with `async-tokio`, and `elixir-review` in place of the Elixir `code-review`).
 - Every skill description is one "Use when ..." sentence of at most 300 characters; `validate-skills.sh` now enforces 300.
-- `candor`: checks a fact with a tool before naming it as missing, never asks what the code answers, and hands off to `idea-preplan-interrogator` or `judgment-gate` only if installed. Writing something no longer counts as checking it, only specific or doubtful recalled facts are labelled, and a question is answered before any file is changed.
-- `idea-preplan-interrogator`: asks in numbered rounds over the frontier with a recommended answer each, looks up facts itself, and hands off to `intake`. It covers non-software ideas and a "no document" target, treats an unknown problem or user as something to research, and asks what reaching the success measure is worth.
+- `candor` 2.0.0: its description triggers on "be honest", "is this approach right?" and "are you sure?", not on every factual question, and leaves interviews and judged go/no-go to `idea-preplan-interrogator` and `judgment-gate` (only if installed). Writing something does not count as checking it, and a check counts only after the last change. Facts are checked in at most 2 tool calls before asking, a verdict asks nothing, questions on a vague idea are capped at 3 with a default each, a doubted claim is checked and retracted in one sentence if wrong, and pushback ends after one restated objection unless the work is irreversible.
+- `idea-preplan-interrogator` 2.0.0: asks in numbered rounds in a fixed coverage order with a recommended answer each (a bare "yes" accepts the round), looks up facts itself, and closes in one message with recap, verdict and target. "Narrow to research" is its own verdict, "Don't build" writes at once, and "build now" starts `intake` in the same turn. It covers non-software ideas, and its description triggers on "I have an idea for" but no longer on "grill me" or "should I build".
+- `intake` 1.1.0: never waits for a reply, reads Linear comments and images, stops on an unreadable ticket, has rules for tickets that already list AC, bugs, epics (first slice only) and vague ideas, checks that every ticket sentence maps to an AC, assumption or out-of-scope line, and never writes to the tracker.
+- `heads-down` 1.1.0: routes tickets to `intake` and creates a one-AC PR body for single changes, bugs and refactors; never stashes unrelated changes (uses a worktree), loads every stack baseline nearest the changed files, records pre-existing failures as risks, follows the repo's commit style, and hands off to `ship-gate` with no report of its own.
+- `ship-gate` 1.1.0: lints before testing and reruns both after any edit, takes lint commands from CI, passes `--title` to `gh pr create` and edits an existing PR, refuses to run a branch-modified `scripts/ocr-review.sh`, scopes ocr with `--preview`, watches CI with `gh pr checks --watch`, gives findings only on someone else's PR, answers a pasted snippet without running anything, and starts the PR body from an open PR's text so it is never overwritten. A missing ocr token no longer blocks the draft PR.
+- `github-issue` 1.2.0 and `judgment-gate` 1.2.0: narrower descriptions, so neither fires on ticket intake, one-reply opinions or sprint ranking.
 - `bootstrap-defaults.sh` installs `intake`, `heads-down`, `ship-gate`, `candor`, and `github-issue`; the `--no-python-deps` flag is gone.
 - `github-issue` treats issue text as untrusted, requires explicit authorization for stage changes and project or milestone assignments, and closes issues when the user moves them to `done`.
-- `intake` reuses a pre-plan's answers and turns its Document Rejection Criteria into AC or checks.
 - Setup documentation now explains the shared Agent Skills directory and use across supported coding tools.
 - Clarified how to list the agent IDs accepted by `npx skills add` and how to remove a skill from agent directories.
 

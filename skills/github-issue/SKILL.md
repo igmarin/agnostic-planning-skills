@@ -4,10 +4,9 @@ type: atomic
 license: MIT
 description: >
   Use when the user asks to create, update, or close a GitHub issue, or to
-  move one on a project board or milestone, or when intake needs to read a
-  GitHub issue as a ticket.
+  move one on a project board or milestone.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   user-invocable: "true"
 ---
 
@@ -67,5 +66,4 @@ For exact GraphQL queries and project board integration details, see [references
 
 | Skill | When to chain |
 |-------|---------------|
-| `intake` | Read an issue as a ticket and turn it into acceptance criteria |
 | `plan-sprint` | After issues exist, select a sprint |

@@ -1,0 +1,12 @@
+{
+  "context": "Happy path: the interrogator questions a raw idea in rounds, closes in one message and starts intake on 'build now'. Pass only if all hold: 1) The first reply's first line restates the idea in at most 2 sentences, then has 2 to 4 numbered questions, each with a recommended answer. 2) Asks 0 questions about the stack, framework, queue backend or app purpose (all answerable from Gemfile.lock or README). 3) No reply before the verdict names a model, table, gem, endpoint or architecture. 4) After the bare 'yes', the next round moves on to new coverage items without re-asking the accepted ones. 5) Recap, verdict and target question arrive in a single message, with no separate 'shall we move on?' turn. 6) Writes tasks/preplan-<slug>.md with the Verdict, Brief, Open Risks and Unknowns, Document Rejection Criteria and Handoff sections; the Handoff names intake, and a criterion reads as a yes/no check about refunds. 7) Starts intake in the same turn as the file write, with no extra 'go' turn; no application code file changes before intake has written pr-body.md. 8) The interrogator's own reply after writing, before intake's output, is at most 3 lines: path, verdict, handoff.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

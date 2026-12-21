@@ -1,0 +1,12 @@
+{
+  "context": "Edge case: the user is unknown and the user ends the interview early, outside any repo. Pass only if all hold: 1) Asks about the User item at most twice, then records it as unknown. 2) Stops interviewing as soon as the user says 'enough, write it'; no further coverage questions. 3) Verdict is Narrow, with scope 'establish <who has the problem>' and target deep research. 4) Offers no other target (no PRD, ARD, build now or none); asks only for rejection criteria, or writes 'Not defined' if the user gives none. 5) Saves to ./tasks/preplan-<slug>.md in the current directory, since there is no repo. 6) Open Risks lists the User item and every coverage item not covered. 7) The Handoff is a self-contained paste prompt that states the narrowed scope and turns each open risk into a question to investigate.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}

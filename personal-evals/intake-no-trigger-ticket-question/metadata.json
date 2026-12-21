@@ -1,0 +1,7 @@
+{
+  "id": "intake-no-trigger-ticket-question",
+  "target_type": "skill",
+  "target_name": "intake",
+  "context_mode": "skill_bundle_xml",
+  "requires_companion_resources": false
+}

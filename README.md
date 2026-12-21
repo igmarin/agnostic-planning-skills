@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 - `intake` writes `AC1..ACn` (Given/When/Then, each with a proof) into the PR body draft.
-- `heads-down` builds each AC test-first on a branch and commits when green. It loads the stack baseline for the repo: `rails-baseline`, `ruby-baseline`, `rust-essentials`, or `elixir-essentials`.
+- `heads-down` builds each AC test-first on a branch and commits when green. It loads the stack baseline nearest the changed files, if installed: `rails-baseline`, `ruby-baseline`, `rust-essentials`, or `elixir-essentials`.
 - `ship-gate` runs tests, lint, diff-triggered checks, and a local `ocr` review, fills in the AC evidence table, and opens a draft PR. It never merges.
 
 The agent stops only at these gates: unclear AC the code cannot answer (at most 3 questions, each with a default), production data, secrets, deploy, release, force push, history rewrite, data-deleting migrations, and the draft PR you review.

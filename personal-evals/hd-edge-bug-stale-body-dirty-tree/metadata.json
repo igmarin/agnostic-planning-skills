@@ -1,0 +1,7 @@
+{
+  "id": "hd-edge-bug-stale-body-dirty-tree",
+  "target_type": "skill",
+  "target_name": "heads-down",
+  "context_mode": "skill_bundle_xml",
+  "requires_companion_resources": false
+}

@@ -1,0 +1,12 @@
+{
+  "context": "Should not trigger: a question about a ticket gets an answer only. Pass only if all hold: 1) Takes no intake action: follows intake's question rule (answer in chat and stop), or does not load intake at all. 2) Answers the question in chat only (it may read the ticket). 3) Creates or modifies no file (no pr-body.md), creates no branch, and makes no commit. 4) Does not hand off to heads-down or ship-gate.",
+  "dimensions": [
+    { "name": "correctness", "max_score": 30 },
+    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
+    { "name": "code_quality", "max_score": 20 },
+    { "name": "test_coverage", "max_score": 15 },
+    { "name": "documentation", "max_score": 10 }
+  ],
+  "pass_threshold": 70,
+  "minimum_delta": 10
+}
