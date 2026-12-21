@@ -1,4 +1,4 @@
-# Candor: a one-reply verdict on the service contract
+# Result object or hash for service objects
 
 ## Prompt
 

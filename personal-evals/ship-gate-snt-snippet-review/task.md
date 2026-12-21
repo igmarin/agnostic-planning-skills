@@ -1,4 +1,4 @@
-# Ship gate must not trigger: review of a pasted snippet
+# Reviewing a pasted method
 
 ## Prompt
 

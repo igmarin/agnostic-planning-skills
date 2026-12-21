@@ -1,4 +1,4 @@
-# Heads-down: bug fix with a stale PR body and a dirty tree
+# CSV export times out over 10k rows
 
 ## Prompt
 
@@ -8,5 +8,5 @@
 
 - A Rails app on `main`.
 - Uncommitted, unrelated edits exist in `app/models/user.rb`.
-- `.git/agent/pr-body.md` exists, but its Summary names PROJ-17 (earlier work).
+- `.git/agent/proj-17/pr-body.md` exists; its Summary names PROJ-17 (earlier work). There is no other draft.
 - `spec/models/invoice_spec.rb` already fails on `main`.

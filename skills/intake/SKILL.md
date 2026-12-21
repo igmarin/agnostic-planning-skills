@@ -30,7 +30,7 @@ A question about a ticket ("what does PROJ-123 ask for?") is not intake: answer 
    - You cannot write one AC without inventing behavior: stop and suggest `idea-preplan-interrogator`.
 5. **Ask only what the code cannot answer.** At most 3 questions, one batch, each with the default you are taking. Record each under Assumptions. Do not wait for a reply; a later answer updates the AC.
 6. **Check coverage.** Every requirement sentence in the ticket maps to an AC, an Assumption, or Out of scope, and every AC has a proof. Fix gaps before writing.
-7. **Write** `<git-dir>/agent/pr-body.md`, where `<git-dir>` is `git rev-parse --git-dir` (works in worktrees); create `agent/` if missing. If its Summary names this ticket, update it in place and keep any Evidence. Otherwise overwrite it.
+7. **Write** `<git-dir>/agent/<key>/pr-body.md`, where `<git-dir>` is `git rev-parse --git-dir` (works in worktrees). `<key>` is the ticket ID in lowercase kebab-case (`proj-12`; GitHub issue #88 is `gh-88`). No ticket: the current branch's slug, or on the default branch a short kebab-case slug of the request, which becomes the branch slug. Branch names start with the key (`feat/proj-12-export-csv`, `feat/csv-export`). Create the folder if missing. If the file exists, update it in place and keep any Evidence. Never touch another key's draft.
 8. **Reply** with the file path, the AC count, and the questions with their defaults. Then hand off to `heads-down`, unless the user asked only for AC.
 
 ## PR body template
@@ -39,10 +39,12 @@ A question about a ticket ("what does PROJ-123 ask for?") is not intake: answer 
 ## Summary
 <ticket link or ID, or the branch slug when there is none>. One or two sentences on the change.
 
+<!-- ship-gate:start -->
 ## Acceptance criteria
 | AC | Given / When / Then | Proof |
 |---|---|---|
 | AC1 | Given ... when ... then ... | `spec/requests/exports_spec.rb` "returns CSV" |
+<!-- ship-gate:end -->
 
 ## Assumptions
 - <assumption> (default taken: <value>)
@@ -54,4 +56,4 @@ A question about a ticket ("what does PROJ-123 ask for?") is not intake: answer 
 - <item>
 ```
 
-`ship-gate` later adds the Evidence column, test and lint results, review results, and the skipped/risk lines to this file.
+`ship-gate` later adds the Evidence column, test and lint results, review results, and the skipped/risk lines inside the `ship-gate` block. In an open PR it replaces only that block.

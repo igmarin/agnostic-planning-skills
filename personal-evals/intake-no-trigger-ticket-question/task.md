@@ -1,4 +1,4 @@
-# Intake must not trigger: a question about a ticket
+# What PROJ-123 asks for
 
 ## Prompt
 

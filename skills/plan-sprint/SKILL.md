@@ -11,7 +11,7 @@ metadata:
 ---
 # Planning a Sprint
 
-Rank the backlog, then select tickets, set one goal, and commit to a scope the team can finish.
+Rank the backlog, then select tickets, set one goal, and commit to a scope the team can finish. A request only to rank ends at the ranked list: no selection, goal, dates or velocity.
 
 ## Rules
 
@@ -48,6 +48,7 @@ When tickets lack estimates, size them on one stated scale (Fibonacci points, t-
 
 - Theoretical capacity: `team_size × sprint_days × 6h × utilisation`. Utilisation is 0.8 for a stable team, 0.6 to 0.7 for a new or uncertain one.
 - Velocity: mean of the last 3 to 5 sprints, excluding disrupted ones. No history: `theoretical_capacity × 0.6`. Declining trend: use the latest sprint.
+- Totals need an additive unit: the unit of the cap (points with velocity history, hours without). T-shirt sizes do not add up; convert them first with a stated mapping (for example S = 2, M = 5, L = 8 points). Use the team's mapping; with none, state the one you assume from past sprints, or ask once if there is no history. Never total unconverted labels.
 
 ### Anti-patterns
 

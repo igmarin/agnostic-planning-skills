@@ -1,4 +1,4 @@
-# Idea pre-plan must not trigger: a tech choice and a quiz
+# Two sessions in a Sidekiq Rails repo
 
 Two separate sessions in a Rails repo whose `Gemfile.lock` lists sidekiq 7 and no solid_queue.
 

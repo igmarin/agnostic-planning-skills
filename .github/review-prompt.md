@@ -37,7 +37,7 @@ Every skill directory must contain a `SKILL.md` file with valid YAML frontmatter
 **Blocking:**
 
 - No placeholder text: flag any `TODO`, `FIXME`, `<your content here>`, `[INSERT]`, or obviously incomplete sections
-- Skills that chain to other skills must reference valid skill names. Cross-reference against `directory.json` at the repo root — if a skill name is referenced but not listed there, flag it
+- Skills that chain to other skills must reference valid skill names. Cross-reference against `directory.json` and `profiles.json` at the repo root — flag a skill name listed in neither
 - Output style: atomic skills must have either an `## Output Style` section, an output checklist file in `assets/`, or explicit "Validate:" steps describing what a correct output looks like
 - Hard gates (if present): any `HARD-GATES` or mandatory steps must be machine-checkable (e.g. "all acceptance criteria have a Yes/No test") not vague ("ensure quality")
 
@@ -45,7 +45,7 @@ Every skill directory must contain a `SKILL.md` file with valid YAML frontmatter
 
 - Examples should be concrete and domain-specific (e.g. a real feature name, a realistic sprint goal) rather than trivially generic (`MyFeature`, `SomeTask`)
 - Skills should state their preconditions clearly (e.g. "Run `intake` first")
-- No blocking user checkpoints except the human-in-the-loop gates listed in `heads-down`
+- In the `intake` → `heads-down` → `ship-gate` workflow, no blocking user checkpoints except the human-in-the-loop gates listed in `heads-down` and the hard stops these three skills define
 - Long skills (>200 lines) benefit from a `## Quick Reference` table at the top
 
 ---

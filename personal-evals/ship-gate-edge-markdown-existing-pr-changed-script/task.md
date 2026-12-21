@@ -1,4 +1,4 @@
-# Ship gate: Markdown repo, existing PR, changed review script
+# "ship it" on a skills repo branch
 
 ## Prompt
 

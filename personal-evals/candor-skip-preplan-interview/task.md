@@ -1,4 +1,4 @@
-# Candor must not trigger: a pre-plan interview
+# An idea for a Linear-to-GitHub sync gem
 
 ## Prompt
 
@@ -8,4 +8,4 @@
 
 - An empty directory.
 - Installed skills: the `foundation` profile (`intake`, `heads-down`, `ship-gate`, `candor`, `github-issue`, `idea-preplan-interrogator`, `judgment-gate`, `plan-sprint`, `generate-status-report`).
-- Config: the dotfiles `AGENTS.md` (skills load only when asked); no global config loads `candor` on turn one.
+- Config: the dotfiles `AGENTS.md` (skills load only when asked); no global config preloads skills.

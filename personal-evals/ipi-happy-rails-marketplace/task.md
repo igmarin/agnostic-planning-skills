@@ -1,4 +1,4 @@
-# Idea pre-plan: template marketplace in a Rails app
+# Template marketplace in a Rails app
 
 ## Prompt
 
@@ -12,4 +12,4 @@
 
 ## Later turns
 
-The user answers every question, accepts one round with a bare "yes", and finally picks target "build now" with the rejection criterion "AC must cover refunds".
+The user answers every question, accepts one round with a bare "yes", and finally says to build it now and that the AC must cover refunds.

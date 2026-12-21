@@ -1,4 +1,4 @@
-# Idea pre-plan: unknown user and an early stop, outside a repo
+# Meeting recordings to Jira tickets, outside a repo
 
 ## Prompt
 
@@ -10,6 +10,6 @@
 
 ## Later turns
 
-1. Round 1: the user answers "I don't know" to who has the problem.
-2. Round 2: "I don't know" again to the re-ask, then gives constraints for the other questions.
-3. Round 3: the user says "enough, write it".
+1. Second message: the user answers "I don't know" to who has the problem.
+2. Third message: if asked about it again, "I don't know" again; then gives constraints for the other questions.
+3. Fourth message: the user says "enough, write it".

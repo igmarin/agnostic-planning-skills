@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Workflow skills: one PR body draft per work item (`<git-dir>/agent/<key>/pr-body.md`); `ship-gate` replaces only its marked block in an open PR's body, asks before pushing to a ready PR, and refreshes evidence after a CI fix; `heads-down` checks a passing bug repro against the report; `plan-sprint` stops after ranking-only requests and converts t-shirt sizes before capacity totals.
+
 ## [6.0.0] - 2026-12-20
 
 ### Added

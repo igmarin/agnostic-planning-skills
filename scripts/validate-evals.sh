@@ -35,10 +35,7 @@ pass "personal-evals/ directory exists"
 while IFS= read -r scenario_dir; do
   relative_dir="${scenario_dir#./}"
 
-  if [[ ! -f "$scenario_dir/task.md" && ! -f "$scenario_dir/criteria.json" && ! -f "$scenario_dir/metadata.json" ]]; then
-    continue
-  fi
-
+  # Every directory under personal-evals/ is a scenario; none is skipped.
   [[ -f "$scenario_dir/task.md" ]] || fail "$relative_dir is missing task.md"
   [[ -f "$scenario_dir/criteria.json" ]] || fail "$relative_dir is missing criteria.json"
   [[ -f "$scenario_dir/metadata.json" ]] || fail "$relative_dir is missing metadata.json"

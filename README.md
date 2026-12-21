@@ -18,11 +18,11 @@ flowchart LR
   q -- "review or PR comments" --> sg
 ```
 
-- `intake` writes `AC1..ACn` (Given/When/Then, each with a proof) into the PR body draft.
+- `intake` writes `AC1..ACn` (Given/When/Then, each with a proof) into the PR body draft, one per work item: `<git-dir>/agent/<key>/pr-body.md`, keyed by the lowercase ticket ID or the branch slug.
 - `heads-down` builds each AC test-first on a branch and commits when green. It loads the stack baseline nearest the changed files, if installed: `rails-baseline`, `ruby-baseline`, `rust-essentials`, or `elixir-essentials`.
-- `ship-gate` runs tests, lint, diff-triggered checks, and a local `ocr` review, fills in the AC evidence table, and opens a draft PR. It never merges.
+- `ship-gate` runs tests, lint, diff-triggered checks, and a local `ocr` review, fills in the AC evidence table, and opens a draft PR. On an existing PR it replaces only its own marked block of the body. It never merges.
 
-The agent stops only at these gates: unclear AC the code cannot answer (at most 3 questions, each with a default), production data, secrets, deploy, release, force push, history rewrite, data-deleting migrations, and the draft PR you review.
+The agent stops only at these gates: production data, secrets, deploy, release, force push, history rewrite, data-deleting migrations, and the draft PR you review. It also stops when it cannot go on: an unreadable ticket, a ticket that needs invented behavior, the same error after 3 different fixes, a second CI failure, more than one PR body draft and no way to tell which, or a ready (non-draft) PR you did not ask it to update. Unclear AC are not a stop: `intake` asks at most 3 questions, each with the default it takes, and keeps going.
 
 ## Profiles
 
@@ -106,7 +106,7 @@ Describe the task and the agent loads the skill that matches:
 | Skill | What it does |
 |---|---|
 | `intake` | Turns a ticket into numbered Given/When/Then acceptance criteria, each with its proof, written as the PR body draft. |
-| `heads-down` | Builds each AC test-first on a branch and commits when green. Bug and refactor modes. Stops only at the gates above. |
+| `heads-down` | Builds each AC test-first on a branch and commits when green. Bug and refactor modes. Stops only at the gates and hard stops above. |
 | `ship-gate` | Tests, lint, diff-triggered checks, local review, AC evidence table, then a draft PR. Never merges. |
 
 ### Planning
@@ -142,6 +142,7 @@ Run the checks before opening a pull request:
 
 ```sh
 ./scripts/validate-skills.sh                 # registry, frontmatter, descriptions
+bash scripts/validate-evals.sh               # personal-evals scenarios against schema.json
 python3 scripts/validate-profiles.py         # profiles and clean installs; needs all five repos as siblings
 bash scripts/test-link-claude-skills.sh
 npx -y markdownlint-cli2@0.24.2 '**/*.md'
