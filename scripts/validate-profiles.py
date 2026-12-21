@@ -51,7 +51,7 @@ machine_path = re.compile(
     r"/Users/[A-Za-z0-9._-]+(?=/|$)|/home/[A-Za-z0-9._-]+(?=/|$)|[A-Za-z]:\\Users\\[^\\\s]+",
     re.IGNORECASE,
 )
-fence = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+fence = re.compile(r"^[ \t]*(`{3,}|~{3,})")  # any indent: fences nested in list items
 heading = re.compile(r"^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$")
 github_link = re.compile(r"https://github\.com/igmarin/([^/?#]+)(?:/blob/main/([^?#]+))?/?$")
 anchor_cache = {}
@@ -125,7 +125,7 @@ for repository in repositories:
             errors.append(f"{repository}/{path.relative_to(repo)}: machine-specific path")
         source = f"{repository}/{path.relative_to(repo)}"
         for target in re.findall(r"\]\(([^)]+)\)", "\n".join(prose_lines(text))):
-            target, _, fragment = target.partition("#")
+            target, _, fragment = re.sub(r"\s+\"[^\"]*\"\s*$", "", target).partition("#")  # drop link title
             fragment = unquote(fragment)
             linked = github_link.match(target)
             if linked:
