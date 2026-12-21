@@ -23,17 +23,7 @@ The installer copies the chosen profile into `~/.agents/skills`. Treat that dire
 
 ## Choose a profile
 
-Pick one profile per skills directory. Skill counts come from [profiles.json](../profiles.json), including inherited skills.
-
-| Profile | Skills | Includes |
-|---|---|---|
-| `foundation` | 9 | Workflow and planning skills from this repo |
-| `ruby-rails` | 22 | Foundation, Ruby and Rails |
-| `ruby-rails-rust` | 24 | Foundation, Ruby, Rails and Rust |
-| `rust` | 11 | Foundation and Rust |
-| `elixir-phoenix` | 43 | Foundation and Elixir/Phoenix |
-
-If you switch stacks often, install the combined profile (`ruby-rails-rust`) once instead of switching.
+Pick one profile per skills directory from the [profile table in the README](../README.md#profiles). If you work in Ruby/Rails and Rust, install `ruby-rails-rust` once instead of switching. No profile combines Elixir with another stack; use a [project-level install](#project-level-install) for that.
 
 ## What setup does
 
@@ -45,7 +35,7 @@ flowchart TD
   update --> tip["Verify HEAD equals the upstream tip"]
   tip -- "mismatch" --> stop2["Stop"]
   tip --> install["install-profile.py copies the profile into ~/.agents/skills"]
-  install --> archive["Skills of the old profile move to ~/.agents/skill-profile-backups"]
+  install --> archive["On a switch: skills not in the new profile move to ~/.agents/skill-profile-backups"]
   archive --> link["Optional: link-claude-skills.sh links them into ~/.claude/skills"]
 ```
 

@@ -1,12 +1,12 @@
 # Agnostic Planning Skills
 
-Nine skill files that teach a coding agent (Claude Code, Codex, Cursor, Cline and others) to take a ticket to a draft pull request you review, in any language.
+Language-independent skills for developers who use a coding agent (Claude Code, Codex, Cursor, Cline and others): a workflow that takes a ticket to a draft pull request you review, plus planning skills.
 
 ```sh
 npx skills add igmarin/agnostic-planning-skills -g --skill '*' -a claude-code codex -y
 ```
 
-Three skills form the workflow: `intake`, `heads-down` and `ship-gate`. Four help with planning and two keep replies honest. Each skill is one `skills/<name>/SKILL.md`. The agent reads only the short `description` until a request matches, then loads the rest. Language rules live in separate packs; [profiles.json](profiles.json) decides which packs install together with these nine skills.
+Three skills form the workflow: `intake`, `heads-down` and `ship-gate`. Four help with planning. Two are specialists: `candor` keeps replies honest and `judgment-gate` runs independent go/no-go judgments. Each skill is one `skills/<name>/SKILL.md`. The agent reads only the short `description` until a request matches, then loads the rest. Language rules live in separate packs; [profiles.json](profiles.json) decides which packs install together with this repo's skills.
 
 ## Workflow
 
@@ -100,15 +100,15 @@ To force a skill, name it: "Use `plan-sprint` on this backlog."
 
 ## Profiles
 
-A profile is the set of skills installed together: these nine plus the language packs for your stacks. Each stack profile extends `foundation`; `ruby-rails-rust` extends `ruby-rails`.
+A profile is the set of skills installed together: this repo's skills plus the language packs for your stacks. Each stack profile extends `foundation`; `ruby-rails-rust` extends `ruby-rails`. No profile combines Elixir with another stack.
 
 ```mermaid
 flowchart TD
-  foundation["foundation: 9 skills from this repo"]
-  rr["ruby-rails: 22, adds ruby-core-skills and rails-agent-skills"]
-  rrr["ruby-rails-rust: 24, adds rust-core-skills"]
-  rust["rust: 11, adds rust-core-skills"]
-  ex["elixir-phoenix: 43, adds elixir-phoenix-skills"]
+  foundation["foundation: this repo's skills"]
+  rr["ruby-rails: adds ruby-core-skills and rails-agent-skills"]
+  rrr["ruby-rails-rust: adds rust-core-skills"]
+  rust["rust: adds rust-core-skills"]
+  ex["elixir-phoenix: adds elixir-phoenix-skills"]
   foundation --> rr --> rrr
   foundation --> rust
   foundation --> ex
@@ -122,7 +122,7 @@ flowchart TD
 | `elixir-phoenix` | 43 | Elixir and Phoenix ([elixir-phoenix-skills](https://github.com/igmarin/elixir-phoenix-skills)) |
 | `ruby-rails-rust` | 24 | Ruby, Rails and Rust on one machine |
 
-The skill names for each profile are in [profiles.json](profiles.json).
+Counts include inherited skills. The skill names for each profile are in [profiles.json](profiles.json).
 
 ## Install
 
@@ -155,7 +155,7 @@ docs/                    install and profile guide
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run. Removed and renamed skills (`work-router`, `create-prd`, `prioritize-backlog` and others) are listed with their replacements in [CHANGELOG.md](CHANGELOG.md) under 6.0.0.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run. Removed and renamed skills (`work-router`, `create-prd`, `prioritize-backlog` and others) and the removed persona skills are listed with their replacements in [CHANGELOG.md](CHANGELOG.md) under 6.0.0 and 5.0.0.
 
 ## License
 
