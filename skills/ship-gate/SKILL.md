@@ -28,6 +28,8 @@ Prove the branch is done, then open a draft PR. Each step must pass before the n
    2. `agent-review --from origin/<base>`
    3. `ocr review --from origin/<base>`
 
+   ocr skips some file types (Markdown, for one). If its log shows it reviewed none of the changed files, review the diff yourself against the AC and the stack baseline instead, and say so in the PR.
+
    Fix critical and high findings, then rerun. At most 2 rounds. List the rest in the PR body under "Review findings not fixed", one line each.
 5. **AC table.** For each AC, add the evidence (spec example or command) and its result. An AC without evidence fails the gate: go back to `heads-down` for it.
 6. **Open the PR.** If the current branch is `<base>` or the default branch, first create `<type>/<ticket>-<slug>` from it; never push to the base. Check that the Summary in `<git-dir>/agent/pr-body.md` names this ticket or branch; a body from earlier work is never published. Commit any fixes, `git push -u origin HEAD`, then `gh pr create --draft --base <base> --body-file <git-dir>/agent/pr-body.md`, where `<git-dir>` is `git rev-parse --git-dir`.
