@@ -2,15 +2,14 @@
 
 Install one profile for the stacks you use. It stays active until you switch it; you do not need to name the profile on every task.
 
-- If you know the right skill, ask for it directly: “Use `rails-feature` to add an export endpoint.”
-- If you do not know where to start, ask `work-router` with the active profile. It names one skill. Then ask that skill to do the work.
-- Say the skill name in your request when you want a specific skill. Command shortcuts differ between tools, but the skill files are shared.
+| You have | Say | What runs |
+|---|---|---|
+| A question | Ask it | An answer only |
+| A raw idea, no ticket | "Poke holes in this idea" | `idea-preplan-interrogator` |
+| A ticket or "build X" | "Take PROJ-123" | `intake`, then `heads-down`, then `ship-gate` |
+| A bug report | "Fix this: <report>" | `heads-down` in bug mode, then `ship-gate` |
+| A branch or PR comments | "Review this" or "ship it" | `ship-gate` |
 
-Examples:
+The agent stops only at the human-in-the-loop gates: unclear AC the code cannot answer (at most 3 questions, each with a default), production data, secrets, deploy, release, force push, history rewrite, data-deleting migrations, and the draft PR you review.
 
-- “Use `rails-feature` to add an export endpoint.”
-- “Use `work-router` with profile `ruby-rails-rust` to diagnose this borrow checker error.” It selects `ownership-borrowing`; then ask that skill to handle the issue.
-- “Use `ecto-essentials` to add an Ecto preload.”
-- “Use `rust-essentials` to integrate this new crate API.” Verify the API against the exact crate version before using it.
-
-Read optional references only when the selected skill asks for them.
+Name a skill when you want a specific one: "Use `plan-sprint` on this backlog." Command shortcuts differ between tools, but the skill files are shared. Read optional references only when the selected skill asks for them.

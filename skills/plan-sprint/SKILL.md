@@ -3,80 +3,76 @@ name: plan-sprint
 type: atomic
 license: MIT
 description: >
-  Use when selecting tickets for a sprint from a prioritized backlog,
-  setting a sprint goal, or allocating capacity.
-  Trigger words: plan sprint, sprint planning, sprint goal, sprint
-  capacity, sprint backlog, what should we work on this sprint.
+  Use when the user asks to rank a backlog (RICE, MoSCoW, value vs effort,
+  WSJF), pick tickets for a sprint, set a sprint goal, or check capacity.
 metadata:
-  version: 1.0.0
+  version: 2.0.0
   user-invocable: "true"
 ---
 # Planning a Sprint
 
-Select tickets, define a goal, and commit to a sprint scope.
+Rank the backlog, then select tickets, set one goal, and commit to a scope the team can finish.
 
-## Quick Reference
+## Rules
 
-- **Input:** Prioritized backlog, team capacity, sprint duration.
-- **Output:** Sprint plan with selected tickets, sprint goal, capacity allocation.
-- **Rule:** Don't overcommit — plan for ≤80% of theoretical capacity.
+- Force a relative order. Not everything is high priority, and every rank has a stated reason.
+- Score an item only when you understand its impact and effort. Flag the rest for clarification instead of guessing.
+- Plan to at most 80% of capacity, and never above historical velocity.
+- Do not select tickets with unresolved dependencies, unclear acceptance criteria, or no estimate.
+- One sprint goal. Every selected ticket supports it.
 
-## HARD-GATE
+## Rank the backlog
 
-```text
-DO NOT commit more than the team's historical velocity.
-DO NOT select tickets with unresolved dependencies or unclear acceptance criteria.
-DO set a single, clear sprint goal that every selected ticket supports.
-```
+Use the framework the team already uses; otherwise pick one and say why.
 
-## Core Process
+| Framework | Score |
+|---|---|
+| RICE | Reach (users per quarter) × Impact (0.25 to 3) × Confidence (50/80/100%) ÷ Effort (person-weeks) |
+| MoSCoW | Must, Should, Could, Won't |
+| Value vs effort | 2×2 matrix; high value and low effort first |
+| WSJF | (User value + Time criticality + Risk reduction) ÷ Job size, each 1 to 10 |
 
-1. **Gather inputs** — prioritized backlog (from `prioritize-backlog`), team capacity, sprint dates, historical velocity.
-2. **Define sprint goal** — every selected ticket must support this goal.
-3. **Select tickets** — start from the top of the backlog, stop when total estimate reaches ≤80% of capacity (see [Capacity Heuristics](#capacity-heuristics) below).
-4. **Validate** — check no ticket has unresolved dependencies, unclear acceptance criteria, or missing estimates. Use the [Common Anti-Patterns](#common-anti-patterns) table as a checklist.
-5. **Flag** — tickets that almost made the cut (next sprint), dependency risks, stretch goals.
-6. **Output** — sprint plan using the format in [Output Style](#output-style).
+Break ties by dependencies, then by strategic fit. Output: `| Rank | Item | Score | Reason |`, plus the per-item dimensions for scored frameworks.
 
-## Capacity Heuristics
+When tickets lack estimates, size them on one stated scale (Fibonacci points, t-shirt sizes, or time ranges) with a confidence per ticket. Never default to "3 points" or "Medium". Never mix scales in one table; if the scale changes, re-estimate the whole table. Split anything at 13 points, XL, or over two weeks. Recommend a spike for a low-confidence ticket.
 
-### Theoretical Capacity
+## Plan the sprint
 
-- **Per person per day:** 6 productive hours.
-- **Sprint capacity:** `team_size × sprint_days × 6h × utilisation_factor`
-- **Utilisation factor:** 0.8 for stable teams; 0.6–0.7 for new or high-uncertainty teams.
+1. **Inputs:** the ranked backlog, team size, sprint dates, and velocity for the last 3 to 5 sprints.
+2. **Goal:** one sentence.
+3. **Select** from the top of the ranked backlog until the total reaches 80% of capacity.
+4. **Check** each selected ticket against the rules above and the anti-patterns below.
+5. **Flag** tickets that almost made it, dependency risks, and stretch goals.
 
-### Velocity
+### Capacity
 
-- **Rolling average:** Mean completed points across last 3–5 sprints; exclude disrupted sprints.
-- **No history:** Use `theoretical_capacity × 0.6` as a conservative baseline.
-- **Declining trend:** Use the most recent sprint's figure rather than the average.
+- Theoretical capacity: `team_size × sprint_days × 6h × utilisation`. Utilisation is 0.8 for a stable team, 0.6 to 0.7 for a new or uncertain one.
+- Velocity: mean of the last 3 to 5 sprints, excluding disrupted ones. No history: `theoretical_capacity × 0.6`. Declining trend: use the latest sprint.
 
-### Common Anti-Patterns
+### Anti-patterns
 
-| Anti-Pattern | Mitigation |
+| Anti-pattern | Fix |
 |---|---|
 | Planning to 100% capacity | Cap at 80% |
-| Including unestimated tickets | Estimate before committing |
-| Multiple sprint goals | One goal per sprint |
-| Ignoring dependencies | Resolve or defer dependents |
-| Carry-over without re-estimation | Re-estimate carry-over tickets |
+| Unestimated tickets | Estimate before committing |
+| Several sprint goals | One goal |
+| Ignored dependencies | Resolve or defer the dependent ticket |
+| Carry-over without re-estimation | Re-estimate carry-over |
 
-## Output Style
+## Output
 
-1. **Sprint header** — name, dates, duration, team capacity.
-2. **Sprint goal** — single sentence.
-3. **Selected tickets** — `| Rank | Ticket | Estimate | Confidence | Notes |`
-4. **Capacity allocation** — total committed, buffer (%), stretch goals.
-5. **Deferred** — top 3 items that didn't fit, for next sprint visibility.
-6. **English only** unless user requests otherwise.
+1. Header: name, dates, duration, team capacity.
+2. Sprint goal.
+3. Selected tickets: `| Rank | Ticket | Estimate | Confidence | Notes |`
+4. Capacity: total committed, buffer (%), stretch goals.
+5. Deferred: the top 3 items that did not fit.
 
 Worked example: [assets/example-sprint-plan.md](assets/example-sprint-plan.md).
 
 ## Integration
 
-| Skill | When to chain |
+| Skill | When |
 |---|---|
-| **prioritize-backlog** | Use ordered backlog as input to ticket selection |
-| **estimate-tasks** | Reference estimates for capacity-based selection |
-| **identify-risks** | Scan sprint plan for dependency and capacity risks |
+| `generate-status-report` | Report progress and risks against the sprint plan |
+| `judgment-gate` | Get an independent judgment on a contested ranking |
+| `github-issue` | Create or move the selected issues, when asked |

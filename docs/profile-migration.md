@@ -4,7 +4,7 @@
 
 Edit skills in their source repositories under `~/Developer/Projects`. The installer copies the profile you choose into `~/.agents/skills`. Do not edit that generated copy.
 
-[Codex](https://learn.chatgpt.com/docs/build-skills), [Pi](https://pi.dev/docs/latest/skills), and [Kilo](https://kilo.ai/docs/customize/skills) all document support for `~/.agents/skills` and the project-level `.agents/skills` directory. Keep each skill in a folder whose name matches its `SKILL.md` frontmatter `name`; include a clear `description`. To use a skill, ask for it by name, for example: “Use `rails-feature` to add an export endpoint.” Each tool may also have its own shortcut for invoking skills.
+[Codex](https://learn.chatgpt.com/docs/build-skills), [Pi](https://pi.dev/docs/latest/skills), and [Kilo](https://kilo.ai/docs/customize/skills) all document support for `~/.agents/skills` and the project-level `.agents/skills` directory. Keep each skill in a folder whose name matches its `SKILL.md` frontmatter `name`; include a clear `description`. To use a skill, ask for it by name, for example: “Use `intake` on PROJ-123.” Each tool may also have its own shortcut for invoking skills.
 
 [Devin's setup docs](https://docs.devin.ai/onboard-devin/repo-setup) mention `.agents/skills` for repository scripts, but do not clearly describe automatic discovery of general Agent Skills. Check that Devin loads a test skill in its workspace before relying on this path there. Other tools may need their own install path; keep the skill source the same and configure only where the files are installed.
 
@@ -41,7 +41,7 @@ npx skills add igmarin/agnostic-planning-skills -g --skill '*' \
   -a claude-code codex devin antigravity cline kilo pi zed -y
 ```
 
-Replace `'*'` with a skill name, such as `task-complexity-classifier`, to install one skill. `-g` installs to the user-level `~/.agents/skills` instead of a project directory. Agent IDs are space separated. To list them, pass an invalid one: `npx skills list --agent not-a-real-agent` prints the valid IDs. Run `npx skills add --help` for the other options.
+Replace `'*'` with a skill name, such as `ship-gate`, to install one skill. `-g` installs to the user-level `~/.agents/skills` instead of a project directory. Agent IDs are space separated. To list them, pass an invalid one: `npx skills list --agent not-a-real-agent` prints the valid IDs. Run `npx skills add --help` for the other options.
 
 What the installer did on a verified run:
 
@@ -65,23 +65,13 @@ A count of `0` means this lock file has no record of the skill. Check the altern
 
 ## Personal defaults on every computer
 
-One command installs the default skills (`task-complexity-classifier`, `github-issue`, `i-have-adhd`, and all `ponytail*`) for Claude Code, Codex, Devin, Antigravity, Cline, Kilo, Pi, and Zed, and installs the classifier's Python dependencies. It is safe to re-run. Third-party skills, the skills CLI and the Python packages are pinned to versions listed in the script; `npx skills update -g` does not move them, so edit the pin and re-run the script to upgrade.
+One command installs the default skills (`intake`, `heads-down`, `ship-gate`, `candor`, `github-issue`, `i-have-adhd`, and all `ponytail*`) for Claude Code, Codex, Devin, Antigravity, Cline, Kilo, Pi, and Zed. It is safe to re-run. Third-party skills and the skills CLI are pinned to versions listed in the script; `npx skills update -g` does not move them, so edit the pin and re-run the script to upgrade.
 
 ```sh
 bash scripts/bootstrap-defaults.sh
 ```
 
-Override the agents with `SKILLS_AGENTS="claude-code codex"`. Skip the Python step with `--no-python-deps`. The script never writes `TYPESAFE_API_KEY`; export it in `~/.zshrc` on each computer.
-
-## Skills that need setup: `task-complexity-classifier`
-
-This skill calls Jev (TypeSafe AI). Installing it is not enough to get real classifications:
-
-1. `pip install typesafe-sdk==0.7.5 python-dotenv==1.2.4` (or `uv add`).
-2. Set `TYPESAFE_API_KEY` in your environment or in `~/.config/task-complexity-classifier/.env` (mode 600).
-3. Check the wiring without an API call: `python3 ~/.agents/skills/task-complexity-classifier/classifier.py --dry-run "Fix a typo"`.
-
-Without a key it returns `classification: complex` with `fallback_used: true`. Treat that result as "unknown", not as a real classification.
+Override the agents with `SKILLS_AGENTS="claude-code codex"`.
 
 ## Set up this computer
 
@@ -142,7 +132,7 @@ Edit the skill in its source repository, commit and merge the change, then rerun
 Remove it with `npx skills remove`. Omitting `-a` cleans every agent link, and the shared copy in `~/.agents/skills` is deleted once no other detected agent still uses the skill:
 
 ```sh
-npx skills remove -g task-complexity-classifier
+npx skills remove -g work-router
 ```
 
 Run `npx skills remove --help` for the other options.
@@ -155,4 +145,4 @@ rm -r ~/.claude/skills/<skill>
 
 `rm -r` handles a copied directory and a symlink. It does not follow the symlink, so the copy in `~/.agents/skills` is untouched.
 
-See [daily skill use](calling-skills.md) for choosing a direct skill or using `work-router`.
+See [daily skill use](calling-skills.md) for which skill runs for which request.

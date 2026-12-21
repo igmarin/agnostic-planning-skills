@@ -3,29 +3,19 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Router",
-      "description": "Routes one task to one skill in the active profile.",
-      "skills": ["work-router"]
-    },
-    {
-      "title": "Requirements",
-      "description": "Pressure-test an idea, then clarify, create, and review product requirements.",
-      "skills": ["idea-preplan-interrogator", "requirements-clarifier", "create-prd", "review-prd"]
+      "title": "Workflow",
+      "description": "Ticket to acceptance criteria, test-first build, and a proven draft PR.",
+      "skills": ["intake", "heads-down", "ship-gate"]
     },
     {
       "title": "Planning",
-      "description": "Draft and prioritize work, plan sprints, and estimate delivery.",
-      "skills": ["plan-tickets", "estimate-tasks", "prioritize-backlog", "plan-sprint"]
-    },
-    {
-      "title": "Delivery",
-      "description": "Retrospectives, risks, status, and GitHub issue operations.",
-      "skills": ["create-retrospective", "identify-risks", "generate-status-report", "github-issue"]
+      "description": "Question an idea, rank and plan a sprint, report status and risks, and manage GitHub issues.",
+      "skills": ["idea-preplan-interrogator", "plan-sprint", "generate-status-report", "github-issue"]
     },
     {
       "title": "Specialists",
-      "description": "Optional cards for honest replies, independent judgment, and LLM integration.",
-      "skills": ["candor", "judgment-gate", "llm-judgment-layer", "task-complexity-classifier"]
+      "description": "Honest replies and independent go/no-go judgments.",
+      "skills": ["candor", "judgment-gate"]
     }
   ]
 }

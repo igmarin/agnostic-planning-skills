@@ -6,7 +6,7 @@
 #   - invalid / missing directory.json and skills.sh.json
 #   - missing description / name / type
 #   - name ≠ directory
-#   - folded description > 600 chars
+#   - folded description > 300 chars
 #   - SKILL.md > 500 lines
 #   - directory.json ↔ disk sync
 #
@@ -178,9 +178,9 @@ done < <(jq -r '.skills | to_entries[] | "\(.key)|\(.value.path)"' "$DIRECTORY_F
 
 section "Description size and structure"
 
-# 600 is the pack target. 1024 is the Agent Skills spec ceiling.
+# 300 is the pack target. 1024 is the Agent Skills spec ceiling.
 DESC_LIMIT=1024
-DESC_TARGET=600
+DESC_TARGET=300
 BODY_LINE_WARN=500
 
 while IFS= read -r skill_file; do

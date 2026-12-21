@@ -28,9 +28,6 @@ jobs:
       - name: Validate skill catalog
         run: ./scripts/validate-skills.sh
 
-      - name: Test task-complexity-classifier
-        run: python3 -m unittest discover -s skills/task-complexity-classifier/tests
-
       - name: Test link-claude-skills.sh
         run: bash scripts/test-link-claude-skills.sh
 

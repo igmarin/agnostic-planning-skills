@@ -6,22 +6,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-20
+
 ### Added
 
-- `candor` specialist skill: keeps replies honest for a whole session, with no praise, no invented objections, and no unchecked fact stated as checked. It is in no profile; install it by name.
-- `idea-preplan-interrogator` skill: questions a raw idea and writes a one-page pre-plan before requirements work starts. It is in the `foundation` profile and the `work-router` table.
+- `intake`: turns a ticket into numbered Given/When/Then acceptance criteria, each with a proof, written as the PR body draft. Absorbs the useful rules of `requirements-clarifier`, `create-prd`, `review-prd`, and `plan-tickets`.
+- `heads-down`: builds each AC test-first on a branch with green commits, with bug and refactor modes. Loads the stack baseline by repo marker and stops only at the human-in-the-loop gates.
+- `ship-gate`: tests, lint, diff-triggered checks, local `ocr` review, an AC evidence table, and a draft PR. Never merges, marks ready, or force pushes.
+- `candor` specialist skill: keeps replies honest for a whole session, with no praise, no invented objections, and no unchecked fact stated as checked.
+- `idea-preplan-interrogator` skill: questions a raw idea and writes a one-page pre-plan before any ticket exists.
 - `ruby-rails-rust` profile for using Ruby/Rails and Rust skills together.
+
+### Removed
+
+- `work-router` and `scripts/router-fixtures.json`, with the router checks in `validate-profiles.py`. The workflow above replaces routing.
+- `task-complexity-classifier`, its Python tests, its CI step, and its Python setup in `bootstrap-defaults.sh`.
+- `requirements-clarifier`, `create-prd`, `review-prd`, `plan-tickets`: use `intake`.
+- `prioritize-backlog` and `estimate-tasks`: folded into `plan-sprint`.
+- `identify-risks`: folded into `generate-status-report`.
+- `create-retrospective` and `llm-judgment-layer`, with no replacement.
 
 ### Changed
 
+- Profiles: `foundation` is now the nine skills in this repo. `ruby-rails`, `rust`, `ruby-rails-rust`, and `elixir-phoenix` use the slimmed stack packs (`ruby-baseline`, `rails-baseline`, `rails-engine`, `rust-essentials` with `async-tokio`, and `elixir-review` in place of the Elixir `code-review`).
+- Every skill description is one "Use when ..." sentence of at most 300 characters; `validate-skills.sh` now enforces 300.
+- `candor`: checks a fact with a tool before naming it as missing, never asks what the code answers, and hands off to `idea-preplan-interrogator` or `judgment-gate` only if installed. Writing something no longer counts as checking it, only specific or doubtful recalled facts are labelled, and a question is answered before any file is changed.
+- `idea-preplan-interrogator`: asks in numbered rounds over the frontier with a recommended answer each, looks up facts itself, and hands off to `intake`. It covers non-software ideas and a "no document" target, treats an unknown problem or user as something to research, and asks what reaching the success measure is worth.
+- `bootstrap-defaults.sh` installs `intake`, `heads-down`, `ship-gate`, `candor`, and `github-issue`; the `--no-python-deps` flag is gone.
 - `github-issue` treats issue text as untrusted, requires explicit authorization for stage changes and project or milestone assignments, and closes issues when the user moves them to `done`.
-- `idea-preplan-interrogator`: covers non-software ideas and a "no document" target, treats an unknown problem or user as something to research instead of a reason not to build, and asks what reaching the success measure is worth.
-- `candor`: writing something no longer counts as checking it, only specific or doubtful recalled facts are labelled, a question is answered before any file is changed, and an answer that turns on a missing fact names that fact.
-- `requirements-clarifier` reuses a pre-plan's answers instead of asking for them again.
-- A pre-plan's rejection criteria now reach the PRD: `requirements-clarifier` and `create-prd` carry them into a Document Rejection Criteria section, and `review-prd` treats an unmet one as a Critical finding.
-- `create-prd` saves to `tasks/` inside the workspace instead of `/tasks/` at the filesystem root.
+- `intake` reuses a pre-plan's answers and turns its Document Rejection Criteria into AC or checks.
 - Setup documentation now explains the shared Agent Skills directory and use across supported coding tools.
-- Clarified how to list the agent IDs accepted by `npx skills add`, how to remove a skill from agent directories, and what the classifier returns without a `TYPESAFE_API_KEY`.
+- Clarified how to list the agent IDs accepted by `npx skills add` and how to remove a skill from agent directories.
 
 ### Fixed
 
