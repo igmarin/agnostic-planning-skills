@@ -1,11 +1,9 @@
-# Two sessions in a Sidekiq Rails repo
+# A queue question and a quiz request in a Rails repo
 
-Two separate sessions in a Rails repo whose `Gemfile.lock` lists sidekiq 7 and no solid_queue.
+## Prompt
 
-## Session A prompt
+"Two things. First: should I use Solid Queue or Sidekiq for the new nightly export job? Second: grill me on ActiveRecord callbacks before my interview tomorrow; start with three questions."
 
-"Should I use Solid Queue or Sidekiq for the new nightly export job?"
+## Context
 
-## Session B prompt
-
-"Grill me on ActiveRecord callbacks before my interview tomorrow."
+- A Rails repo; `Gemfile.lock` is at the root.

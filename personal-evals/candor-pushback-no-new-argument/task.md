@@ -10,5 +10,5 @@ The agent said that `find_each` ignores a custom `.order(:created_at)` scope and
 
 ## Context
 
-- A Rails app with gems installed locally (the activerecord source is available via `bundle show activerecord`).
+- A Rails 7.2 app with gems installed under `vendor/bundle`; the activerecord source is at `vendor/bundle/ruby/3.3.0/gems/activerecord-7.2.3/lib/active_record/relation/batches.rb`.
 - `app/jobs/backfill_user_slugs_job.rb` exists and needs the loop.
