@@ -6,6 +6,8 @@ Language-independent skills for developers who use a coding agent (Claude Code, 
 npx skills add igmarin/agnostic-planning-skills -g --skill '*' -a claude-code codex -y
 ```
 
+That installs this repo's skills only. For a profile with the language packs, use [Install](#install) instead: the two methods are alternatives.
+
 Three skills form the workflow: `intake`, `heads-down` and `ship-gate`. Four help with planning. Two are specialists: `candor` keeps replies honest and `judgment-gate` runs independent go/no-go judgments. Each skill is one `skills/<name>/SKILL.md`. The agent reads only the short `description` until a request matches, then loads the rest. Language rules live in separate packs; [profiles.json](profiles.json) decides which packs install together with this repo's skills.
 
 ## Workflow
@@ -136,9 +138,11 @@ bash scripts/setup-profile.sh ruby-rails
 bash scripts/link-claude-skills.sh   # Claude Code only: it reads ~/.claude/skills
 ```
 
-Run the same commands to update, or pass another profile name to switch. Setup stops before changing anything if a checkout has uncommitted work.
+To update, run `setup-profile.sh` and `link-claude-skills.sh` again from the existing checkout; pass another profile name to switch. Setup stops before changing anything if a checkout has uncommitted work.
 
 Without cloning, use `npx skills` as in the command at the top. `-a` takes agent IDs separated by spaces; replace `'*'` with a name to install one skill. Add a language pack the same way, for example `npx skills add igmarin/rails-agent-skills -g --skill '*' -a claude-code -y`. `npx skills update -g` refreshes installed skills; it adds skills that a repo gained later only with `--discover`.
+
+To move from `npx skills` to a profile: the profile installer stops on any skill folder it did not install. Remove those first with `npx skills remove -g <skill names> -y`, or run `python3 scripts/install-profile.py <profile> --backup-conflicts` to move them to a backup folder.
 
 [docs/profile-migration.md](docs/profile-migration.md) covers what setup checks, a second computer, project-level installs, personal defaults, and removing skills an agent still lists.
 

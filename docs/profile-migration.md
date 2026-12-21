@@ -100,7 +100,7 @@ python3 scripts/install-profile.py elixir-phoenix \
 
 ## Install with `npx skills`
 
-Use this to get the skills without cloning the five repos. It installs into `~/.agents/skills` and links or copies into each agent you name:
+Use this to get this repo's skills without cloning. It installs only this repo's skills, not the Ruby, Rails, Rust or Elixir packs; add each pack with its own `npx skills add` command (see the [README install section](../README.md#install)). It installs into `~/.agents/skills` and links or copies into each agent you name:
 
 ```sh
 npx skills add igmarin/agnostic-planning-skills -g --skill '*' \
