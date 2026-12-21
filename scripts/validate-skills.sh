@@ -178,7 +178,9 @@ done < <(jq -r '.skills | to_entries[] | "\(.key)|\(.value.path)"' "$DIRECTORY_F
 
 section "Description size and structure"
 
-# 300 is the pack target. 1024 is the Agent Skills spec ceiling.
+# 300 is this pack's hard limit (a long description costs context in every
+# session). 1024 is the Agent Skills spec ceiling; it is checked first only to
+# give a clearer message.
 DESC_LIMIT=1024
 DESC_TARGET=300
 BODY_LINE_WARN=500
@@ -212,7 +214,7 @@ PY
   elif [ "$desc_len" -gt "$DESC_LIMIT" ]; then
     check_fail "$skill_name: description is ${desc_len} chars (spec max ${DESC_LIMIT})"
   elif [ "$desc_len" -gt "$DESC_TARGET" ]; then
-    check_fail "$skill_name: description is ${desc_len} chars (target ≤${DESC_TARGET})"
+    check_fail "$skill_name: description is ${desc_len} chars (pack limit ${DESC_TARGET})"
   else
     check_pass "$skill_name: description ${desc_len} chars (≤${DESC_TARGET})"
   fi

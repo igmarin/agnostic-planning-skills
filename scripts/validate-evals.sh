@@ -21,11 +21,16 @@ pass() {
 
 section "Validating personal eval scenarios"
 
-if [[ ! -d personal-evals ]]; then
-  fail "personal-evals/ directory is missing"
-else
-  pass "personal-evals/ directory exists"
+if ! command -v ruby >/dev/null 2>&1; then
+  printf '✗ ruby is required to validate evals\n'
+  exit 1
 fi
+
+if [[ ! -d personal-evals ]]; then
+  printf '✗ personal-evals/ directory is missing\n'
+  exit 1
+fi
+pass "personal-evals/ directory exists"
 
 while IFS= read -r scenario_dir; do
   relative_dir="${scenario_dir#./}"
@@ -62,25 +67,35 @@ while IFS= read -r scenario_dir; do
       scenario_dir = ARGV.fetch(1)
       data = JSON.parse(File.read(File.join(scenario_dir, "metadata.json")))
 
-      required = %w[id target_type target_name context_mode requires_companion_resources]
-      missing = required.reject { |key| data.key?(key) }
+      # Enforce personal-evals/schema.json (the subset it uses) so the two cannot drift.
+      schema = JSON.parse(File.read(File.join(root, "personal-evals", "schema.json")))
+      props = schema.fetch("properties")
+      missing = schema.fetch("required").reject { |key| data.key?(key) }
       abort "missing required keys: #{missing.join(", ")}" unless missing.empty?
+      if schema["additionalProperties"] == false
+        extra = data.keys - props.keys
+        abort "unknown keys: #{extra.join(", ")}" unless extra.empty?
+      end
+      types = { "string" => String, "boolean" => [TrueClass, FalseClass] }
+      data.each do |key, value|
+        rule = props.fetch(key)
+        abort "#{key} must be a #{rule["type"]}" unless Array(types.fetch(rule["type"])).any? { |t| value.is_a?(t) }
+        abort "#{key} must be one of #{rule["enum"].join(", ")}" if rule["enum"] && !rule["enum"].include?(value)
+        abort "#{key} must match #{rule["pattern"]}" if rule["pattern"] && value !~ Regexp.new(rule["pattern"])
+      end
 
       abort "id must match directory name" unless data.fetch("id") == File.basename(scenario_dir)
-      abort "target_type must be skill or persona" unless %w[skill persona].include?(data.fetch("target_type"))
-      abort "context_mode must be skill_bundle_xml" unless data.fetch("context_mode") == "skill_bundle_xml"
-      abort "requires_companion_resources must be boolean" unless [true, false].include?(data.fetch("requires_companion_resources"))
 
       target_name = data.fetch("target_name")
-      target_type = data.fetch("target_type")
-      target_path =
-        if target_type == "persona"
-          File.join(root, "skills", "personas", target_name, "SKILL.md")
+      matches =
+        if data.fetch("target_type") == "persona"
+          [File.join(root, "skills", "personas", target_name, "SKILL.md")].select { |f| File.file?(f) }
         else
-          Dir[File.join(root, "skills", "**", target_name, "SKILL.md")].first
+          Dir[File.join(root, "skills", "**", target_name, "SKILL.md")]
         end
 
-      abort "target SKILL.md not found for #{target_name}" unless target_path && File.file?(target_path)
+      abort "target SKILL.md not found for #{target_name}" if matches.empty?
+      abort "target #{target_name} matches #{matches.size} skills: #{matches.join(", ")}" if matches.size > 1
     ' "$ROOT_DIR" "$scenario_dir" \
       && pass "$relative_dir metadata.json is valid" \
       || fail "$relative_dir metadata.json failed validation"
