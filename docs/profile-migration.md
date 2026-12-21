@@ -36,7 +36,7 @@ flowchart TD
   tip -- "mismatch" --> stop2["Stop"]
   tip --> install["install-profile.py copies the profile into ~/.agents/skills"]
   install --> archive["On a switch: skills not in the new profile move to ~/.agents/skill-profile-backups"]
-  archive --> link["Optional: link-claude-skills.sh links them into ~/.claude/skills"]
+  archive -. "Claude Code only, you run it next" .-> link["link-claude-skills.sh links them into ~/.claude/skills"]
 ```
 
 `scripts/setup-profile.sh` uses the parent folder of this checkout as the projects root, or the second argument if you pass one. This checkout must be named `agnostic-planning-skills`.
@@ -112,7 +112,7 @@ npx skills add igmarin/agnostic-planning-skills -g --skill '*' \
 - Agent IDs are separated by spaces. Pass an invalid one, `npx skills list --agent not-a-real-agent`, and the error lists every valid ID.
 - `npx skills add --help` lists the other options.
 
-`npx skills update -g` refreshes only the skills recorded in the lock file; it never installs a skill added to a repo later. Run `npx skills add ... --skill <name>` once for each new skill. To see whether the lock file knows a skill:
+`npx skills update -g` refreshes the skills recorded in the lock file. A skill added to a repo later is installed only by `npx skills update -g --discover` or by `npx skills add ... --skill <name>`. To see whether the lock file knows a skill:
 
 ```sh
 [ -n "${XDG_STATE_HOME:-}" ] && LOCK="$XDG_STATE_HOME/skills/.skill-lock.json" || LOCK="$HOME/.agents/.skill-lock.json"
@@ -130,7 +130,7 @@ grep -c '"<skill-name>"' "$LOCK"
 
 ```sh
 bash scripts/bootstrap-defaults.sh
-SKILLS_AGENTS="claude-code codex" bash scripts/bootstrap-defaults.sh   # other agents
+SKILLS_AGENTS="claude-code codex" bash scripts/bootstrap-defaults.sh   # only these agents
 ```
 
 It is safe to rerun, and it ends by checking that each skill has a `SKILL.md` in `~/.agents/skills`. The skills CLI (`skills@1.10.1`) and the third-party skills are pinned, so `npx skills update -g` does not move them: edit the pin in the script and rerun it. This repo's skills follow `main`.

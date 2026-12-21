@@ -23,12 +23,13 @@ flowchart TD
   kind -- "review, PR comments, red CI" --> sg
   sg --> pr["Draft PR"]
   pr --> you["You review and merge"]
-  hd -. "gate or hard stop" .-> stop["Stop and ask you"]
+  intake -. "hard stop" .-> stop["Stop and ask you"]
+  hd -. "gate or hard stop" .-> stop
   sg -. "gate or hard stop" .-> stop
 ```
 
 1. `intake` reads the ticket and its comments, then the code it touches, and writes `AC1..ACn`: one Given/When/Then behavior each, with a proof (a spec example, or a command and its expected result). It asks at most 3 questions, each with the default it takes, and does not wait for the answers. It never writes to the tracker.
-2. `heads-down` creates a `<type>/<key>-<slug>` branch and loads the stack baseline nearest the changed files, if installed: `rails-baseline` (plus `rails-engine` for an engine), `ruby-baseline`, `rust-essentials` or `elixir-essentials`. For each AC it writes a failing test, makes it pass, lints and commits. With no ticket it writes a one-AC draft itself, in change, bug or refactor mode.
+2. `heads-down` creates a `<type>/<key>-<slug>` branch (`<type>/<key>` with no ticket) and loads the stack baseline nearest the changed files, if installed: `rails-baseline` (plus `rails-engine` for an engine), `ruby-baseline`, `rust-essentials` or `elixir-essentials`. For each AC it writes a failing test, makes it pass, lints and commits. With no ticket it writes a one-AC draft itself, in change, bug or refactor mode.
 3. `ship-gate` runs lint, then tests (the full suite has a 10-minute limit), loads `review-migration`, `security-check` or `implement-background-job` when the diff calls for them, runs a local `ocr` review, fills in the Evidence column, pushes, opens a draft PR and watches CI once.
 
 ### The PR body draft
@@ -137,7 +138,7 @@ bash scripts/link-claude-skills.sh   # Claude Code only: it reads ~/.claude/skil
 
 Run the same commands to update, or pass another profile name to switch. Setup stops before changing anything if a checkout has uncommitted work.
 
-Without cloning, use `npx skills` as in the command at the top. `-a` takes agent IDs separated by spaces; replace `'*'` with a name to install one skill. Add a language pack the same way, for example `npx skills add igmarin/rails-agent-skills -g --skill '*' -a claude-code -y`. `npx skills update -g` refreshes installed skills but never adds new ones.
+Without cloning, use `npx skills` as in the command at the top. `-a` takes agent IDs separated by spaces; replace `'*'` with a name to install one skill. Add a language pack the same way, for example `npx skills add igmarin/rails-agent-skills -g --skill '*' -a claude-code -y`. `npx skills update -g` refreshes installed skills; it adds skills that a repo gained later only with `--discover`.
 
 [docs/profile-migration.md](docs/profile-migration.md) covers what setup checks, a second computer, project-level installs, personal defaults, and removing skills an agent still lists.
 
@@ -155,7 +156,7 @@ docs/                    install and profile guide
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run. Removed and renamed skills (`work-router`, `create-prd`, `prioritize-backlog` and others) and the removed persona skills are listed with their replacements in [CHANGELOG.md](CHANGELOG.md) under 6.0.0 and 5.0.0.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run. Skills removed in 6.0.0 (`work-router`, `create-prd`, `prioritize-backlog` and others) are listed with their replacements in [CHANGELOG.md](CHANGELOG.md). The persona skills removed in 5.0.0 (`product-owner`, `project-manager`, `tech-lead`, `delivery-lead`) have no replacement: describe the task. For a PRD, `idea-preplan-interrogator` writes a prompt to paste into a fresh session.
 
 ## License
 
