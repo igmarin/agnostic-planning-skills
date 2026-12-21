@@ -18,7 +18,7 @@ Run these before opening a pull request:
 ```sh
 ./scripts/validate-skills.sh            # registry, frontmatter, description length, SKILL.md size; needs jq
 bash scripts/validate-evals.sh          # personal-evals scenarios against schema.json; needs ruby
-python3 scripts/validate-profiles.py    # profile clean installs, registries, relative link targets in .md (not #anchors; skips report.md)
+python3 scripts/validate-profiles.py    # profile clean installs, registries, .md link targets and #anchors, incl. github.com/igmarin links (skips code fences, report.md)
 bash scripts/test-link-claude-skills.sh
 npx -y markdownlint-cli2@0.24.2 '**/*.md'
 ```
