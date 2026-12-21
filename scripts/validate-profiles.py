@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = ROOT.parent
@@ -50,6 +51,44 @@ machine_path = re.compile(
     r"/Users/[A-Za-z0-9._-]+(?=/|$)|/home/[A-Za-z0-9._-]+(?=/|$)|[A-Za-z]:\\Users\\[^\\\s]+",
     re.IGNORECASE,
 )
+fence = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+heading = re.compile(r"^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$")
+github_link = re.compile(r"https://github\.com/igmarin/([^/?#]+)(?:/blob/main/([^?#]+))?/?$")
+anchor_cache = {}
+
+def prose_lines(text):
+    """Yield lines outside fenced code blocks."""
+    opened = None
+    for line in text.splitlines():
+        match = fence.match(line)
+        if opened:
+            if match and match.group(1)[0] == opened[0] and len(match.group(1)) >= len(opened) \
+                    and not line.strip().lstrip(opened[0]):
+                opened = None
+        elif match:
+            opened = match.group(1)
+        else:
+            yield line
+
+def anchors(path):
+    """GitHub heading slugs (github-slugger rules) and explicit <a id/name> anchors in a file."""
+    if path not in anchor_cache:
+        found, occurrences = set(), {}
+        for line in prose_lines(path.read_text(errors="ignore")):
+            found.update(re.findall(r"<a\s+(?:id|name)=\"([^\"]+)\"", line))
+            match = heading.match(line)
+            if not match:
+                continue
+            text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", match.group(1))
+            base = slug = re.sub(r"[^\w\- ]", "", re.sub(r"<[^>]+>", "", text).lower()).replace(" ", "-")
+            while slug in occurrences:
+                occurrences[base] += 1
+                slug = f"{base}-{occurrences[base]}"
+            occurrences[slug] = 0
+            found.add(slug)
+        anchor_cache[path] = found
+    return anchor_cache[path]
+
 repositories = {repo for profile in expanded.values() for repo in profile}
 for repository in repositories:
     repo = PROJECTS / repository
@@ -84,12 +123,31 @@ for repository in repositories:
         text = path.read_text(errors="ignore")
         if machine_path.search(text):
             errors.append(f"{repository}/{path.relative_to(repo)}: machine-specific path")
-        for target in re.findall(r"\]\(([^)]+)\)", text):
-            target = target.split("#", 1)[0].split("?", 1)[0]
-            if not target or ":" in target or target.startswith("/"):
+        source = f"{repository}/{path.relative_to(repo)}"
+        for target in re.findall(r"\]\(([^)]+)\)", "\n".join(prose_lines(text))):
+            target, _, fragment = target.partition("#")
+            fragment = unquote(fragment)
+            linked = github_link.match(target)
+            if linked:
+                if not fragment or linked.group(1) not in repositories:
+                    continue
+                anchored = PROJECTS / linked.group(1) / (linked.group(2) or "README.md")
+                if anchored.suffix != ".md":
+                    continue
+                if not anchored.is_file():
+                    errors.append(f"{source}: broken link {target}")
+                elif fragment not in anchors(anchored):
+                    errors.append(f"{source}: broken anchor {target}#{fragment}")
                 continue
-            if not (path.parent / target).exists():
-                errors.append(f"{repository}/{path.relative_to(repo)}: broken link {target}")
+            target = target.split("?", 1)[0]
+            if ":" in target or target.startswith("/"):
+                continue
+            if target and not (path.parent / target).exists():
+                errors.append(f"{source}: broken link {target}")
+                continue
+            anchored = path.parent / target if target else path
+            if fragment and anchored.suffix == ".md" and fragment not in anchors(anchored):
+                errors.append(f"{source}: broken anchor {target}#{fragment}")
 
 with tempfile.TemporaryDirectory(prefix="skill-profile-check-") as temp_dir:
     for profile_name, repositories in expanded.items():
