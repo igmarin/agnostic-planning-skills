@@ -14,7 +14,7 @@ metadata:
 ---
 # Heads-down
 
-Build each AC test-first on a branch, then run `ship-gate`. No progress messages, and no questions outside the Stops below.
+Build each AC test-first on a branch, then run `ship-gate`. Ask no questions outside the Stops below.
 
 ## Start
 
@@ -56,4 +56,4 @@ Build each AC test-first on a branch, then run `ship-gate`. No progress messages
 
 ## Hand-off
 
-When every AC has a passing proof, run `ship-gate` with no report first; its final message is the only one. If the user asked for no PR, stop with at most 5 lines: branch, AC status, skipped, risk.
+When every AC has a passing proof, run `ship-gate`; its final message is the report. If the user asked for no PR, stop with at most 5 lines: branch, AC status, skipped, risk.
