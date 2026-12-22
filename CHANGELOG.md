@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Workflow skills: one PR body draft per work item (`<git-dir>/agent/<key>/pr-body.md`); `ship-gate` replaces only its marked block in an open PR's body, asks before pushing to a ready PR, and refreshes evidence after a CI fix; `heads-down` checks a passing bug repro against the report; `plan-sprint` stops after ranking-only requests and converts t-shirt sizes before capacity totals.
 - `ship-gate` 1.2.0: checks that the active `gh` account can write to the repo before a run that pushes or edits a PR (a new hard stop), and reviews the diff of its own review fixes for regressions before committing them.
 - `validate-profiles.py` checks `#anchor` fragments in relative and `github.com/igmarin/<repo>` links across the five repos, and skips links and headings inside code fences.
+- `intake` no longer names Linear tools that the current Linear MCP server does not have; `heads-down` no longer bans progress messages. The two matching eval checks follow.
 
 ## [6.0.0] - 2026-12-20
 
