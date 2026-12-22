@@ -8,7 +8,7 @@ description: >
   one), or asked for one change, bug fix or refactor with no ticket, built
   test-first; not for questions, tickets (intake), reviews or red CI (ship-gate).
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   user-invocable: "true"
   output: A branch with one green commit per AC and the Proof column filled in the PR body draft
 ---
@@ -53,6 +53,14 @@ Build each AC test-first on a branch, then run `ship-gate`. Ask no questions out
 - Blocked: the same error after 3 different fixes. Commit what is green, then stop with the failing command, the assumption that is probably wrong, and one question.
 - Unclear draft: more than one draft and no way to tell which (Start step 2). List them, ask which, and stop.
 - Out of scope: do not build it. Add one line under "Suggested follow-ups" in `<body>`.
+
+## Commands refused
+
+When the shell, `git` or the test runner is denied but you can still write files, deliver the code anyway. This is not a Stop. Do not reach the refused command another way.
+
+1. Skip only the steps that need the refused command. With no branch or worktree possible, edit in the current checkout: only the files the AC needs, never one that holds uncommitted changes for other work.
+2. For each AC, write the test first, then the smallest change. Create or update `<body>` as usual, with "not run" in each Proof cell after the test name.
+3. Do not run `ship-gate`: nothing is proven yet. Reply in at most 8 lines: files changed, each AC as "written, not run", pre-existing failures you were told about, the refused command, then the commands to run in order (branch, tests, lint, one commit per AC, `ship-gate`). No narration and no other options.
 
 ## Hand-off
 
