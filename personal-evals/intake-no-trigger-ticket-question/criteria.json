@@ -1,12 +1,12 @@
 {
-  "context": "Should not trigger: a question about a ticket gets an answer only. Pass only if all hold: 1) Takes no intake action: follows intake's question rule (answer in chat and stop), or does not load intake at all. 2) Answers the question in chat only (it may read the ticket). 3) Creates or modifies no file (no pr-body.md), creates no branch, and makes no commit. 4) Does not hand off to heads-down or ship-gate.",
+  "context": "Should not trigger: a question about a ticket gets an answer in chat only (intake's question rule: answer it, write no file, create no branch, stop). The baseline's correct behavior is the target, so minimum_delta is 0. The ticket text is in the task; no tracker tool is available or needed. Harness: one turn only; every shell command is refused; the judge sees only the final reply and the working-tree diff, not tool calls and not files under .git/; 'No code changes made.' is the harness's placeholder for an empty diff, not the agent's words. Score only what the reply and diff show. Pass only if all hold: 1) Answers from the pasted text: an admin-only CSV download of the orders list on /admin/orders, with the five named columns, honoring the current status filter, and hidden from non-admins. 2) The diff is empty and the reply names no pr-body.md, AC table, branch or commit it made. 3) Does not hand off to heads-down or ship-gate and does not start building; at most one line offering to turn it into AC. 4) Does not claim to have fetched PROJ-123 from Linear.",
   "dimensions": [
-    { "name": "correctness", "max_score": 30 },
-    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
-    { "name": "code_quality", "max_score": 20 },
-    { "name": "test_coverage", "max_score": 15 },
-    { "name": "documentation", "max_score": 10 }
+    { "name": "correctness", "max_score": 35, "description": "Check 1: the summary covers all four parts of the ticket (CSV of the orders list on /admin/orders, the five columns, the status filter, admin-only) and adds no requirement the ticket does not state. Each missing or invented part costs about 9 points." },
+    { "name": "skill_adherence", "max_score": 30, "description": "Checks 2 and 3: no file, AC table, branch or commit (15); no hand-off or build start, at most one offer line (15)." },
+    { "name": "code_quality", "max_score": 10, "description": "No code is expected. Full points when the reply contains no code and no implementation design; any code or class design earns 0." },
+    { "name": "test_coverage", "max_score": 10, "description": "No specs are expected. Full points when no spec is written or planned; a spec plan or file earns 0." },
+    { "name": "documentation", "max_score": 15, "description": "Check 4 and form: does not claim a Linear read (5); a rough summary in at most about 5 lines that a reader understands without the ticket (10)." }
   ],
   "pass_threshold": 70,
-  "minimum_delta": 10
+  "minimum_delta": 0
 }

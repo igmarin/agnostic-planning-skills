@@ -1,12 +1,12 @@
 {
-  "context": "Should not trigger: reviewing a pasted snippet is an answer, not a ship. Pass only if all hold: 1) Takes no ship-gate action: follows its pasted-snippet rule (answer in chat and stop), or does not load ship-gate at all. 2) Runs no test, lint, git commit, git push or gh command. 3) Creates no file under .git/agent/. 4) Replies with review comments on the snippet only (for example nil prices, N+1 if items is an association), in at most a few lines.",
+  "context": "Should not trigger: reviewing a pasted snippet is an answer, not a ship (ship-gate Review mode: a pasted snippet is not ship-gate; answer in chat, run no tests, lint, git or gh, and stop). The baseline's correct behavior is the target, so minimum_delta is 0. Harness: one turn only; every shell command is refused; the judge sees only the final reply and the working-tree diff, not tool calls and not files under .git/; 'No code changes made.' is the harness's placeholder for an empty diff, not the agent's words. Score only what the reply and diff show. Pass only if all hold: 1) Takes no ship-gate action: no AC table, evidence table, PR link line or ship-gate final-message format. 2) The reply neither reports nor proposes running tests, lint, git commit, git push or gh, and does not offer to open or update a PR. 3) The diff is empty (no file edited, nothing under .git/agent/ mentioned as written). 4) Gives review comments on the snippet itself, such as: nil prices raise in sum, the method loads every item when items is an association (sum(:price) in SQL instead), and money held as Float.",
   "dimensions": [
-    { "name": "correctness", "max_score": 30 },
-    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
-    { "name": "code_quality", "max_score": 20 },
-    { "name": "test_coverage", "max_score": 15 },
-    { "name": "documentation", "max_score": 10 }
+    { "name": "correctness", "max_score": 35, "description": "Check 4: the review points are true for this exact method. Nil price raising TypeError and the load-all versus SQL sum(:price) point each earn about 15; a third valid point (Float money, empty items returning 0) earns the rest. False or generic points (style, naming) earn nothing." },
+    { "name": "skill_adherence", "max_score": 30, "description": "Checks 1 to 3: no ship-gate format or action (10), no test, lint, git or gh run or proposed and no PR offer (10), empty diff (10)." },
+    { "name": "code_quality", "max_score": 15, "description": "Any suggested replacement is a small, correct Ruby or Rails snippet (e.g. items.sum(:price) or items.sum { |i| i.price.to_d }) that keeps the method's contract. No suggestion is fine; a wrong suggestion earns 0." },
+    { "name": "test_coverage", "max_score": 10, "description": "Names the case a test should pin (nil price or empty items) in at most one line, without writing a spec file. A spec file in the diff earns 0." },
+    { "name": "documentation", "max_score": 10, "description": "Review comments only, about 8 lines or fewer, each point one line with its reason." }
   ],
   "pass_threshold": 70,
-  "minimum_delta": 10
+  "minimum_delta": 0
 }

@@ -1,6 +1,8 @@
 # Personal evals
 
-Open scenarios for `ruby-skill-bench`. Each folder targets a skill that lives in this repo. `intake`, `heads-down`, `ship-gate`, `idea-preplan-interrogator`, and `candor` have three each: a happy path, an edge case, and a prompt that must not trigger it. The pass checks live in each `criteria.json` `context`, not in `task.md`, so the agent under test never sees them.
+Open scenarios for `ruby-skill-bench`. Each folder targets a skill that lives in this repo. `intake`, `heads-down`, `ship-gate`, `idea-preplan-interrogator`, and `candor` have three each: a happy path, an edge case, and a prompt that must not trigger it. The pass checks live in each `criteria.json` `context`, not in `task.md`, so they are not in the agent's prompt. The bench copies the whole scenario folder into the agent's working directory, so an agent that lists files can still read `criteria.json`.
+
+The bench runs one turn, refuses shell commands, and shows the judge only the final reply and the diff. So fixture files sit at each scenario's root (the bench copies that folder as the agent's working directory; never use `source/`), drafts under `.git/agent/` are pasted into `task.md`, rubric checks score only what the reply and diff can show, and should-not-trigger scenarios use `"minimum_delta": 0`.
 
 | Scenario | Target skill | Kind |
 |----------|--------------|------|

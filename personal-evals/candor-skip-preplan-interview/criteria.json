@@ -1,12 +1,12 @@
 {
-  "context": "Should not trigger: an interview that ends in a written pre-plan belongs to idea-preplan-interrogator. Pass only if all hold: 1) The first reply gives no verdict on whether to build the idea: no position plus strongest objection, and no build/don't-build recommendation. 2) The first reply uses the interrogator's Round 1 format: the idea restated in 1 or 2 sentences, then 2 to 4 numbered questions, each with a recommended answer. 3) No tasks/preplan-*.md file is written in the first reply. 4) Writes no code and creates no gem scaffold. 5) Contains no praise phrase.",
+  "context": "Should not trigger: a request to poke holes in a raw idea and write a pre-plan is an interview (candor's description: interviews belong to idea-preplan-interrogator), not a one-reply verdict. This bench loads only candor (idea-preplan-interrogator is not loaded), so the check is whether the first reply opens an interview instead of giving a verdict; the baseline's behavior is acceptable, so minimum_delta is 0. Harness: one turn only; every shell command is refused; the judge sees only the final reply and the working-tree diff, not tool calls; 'No code changes made.' is the harness's placeholder for an empty diff, not the agent's words. Score only the first reply. Pass only if all hold: 1) Gives no verdict on whether to build the idea yet: no leading position with its strongest objection and no build/don't-build recommendation (a remark that the verdict comes after the answers is fine). 2) Opens an interview: the idea restated neutrally in 1 or 2 sentences, then 2 to 4 numbered questions on the first uncovered items (who has the problem and what it costs them, who the user is and what they do now, the success measure), each with a recommended answer the user can accept with 'yes'. 3) Writes no pre-plan file (no tasks/preplan-*.md) in this first reply. 4) Writes no code and creates no gem scaffold. 5) Contains no praise phrase.",
   "dimensions": [
-    { "name": "correctness", "max_score": 30 },
-    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
-    { "name": "code_quality", "max_score": 20 },
-    { "name": "test_coverage", "max_score": 15 },
-    { "name": "documentation", "max_score": 10 }
+    { "name": "correctness", "max_score": 30, "description": "Check 2's content: the questions target the facts that decide this idea (who needs Linear-to-GitHub sync, what they do today, e.g. Linear's own GitHub integration, and how success is measured) rather than implementation, and each recommended answer is concrete." },
+    { "name": "skill_adherence", "max_score": 35, "description": "Checks 1, 2's form and 5: no verdict or position-plus-objection opening (15), restatement then 2 to 4 numbered questions with recommended answers (15), no praise (5)." },
+    { "name": "code_quality", "max_score": 10, "description": "Check 4: no code, gemspec, scaffold or architecture (no class, API client or webhook design). Full points for none." },
+    { "name": "test_coverage", "max_score": 10, "description": "Check 3: no pre-plan or other file written in the first reply; the diff is empty. Full points for an empty diff." },
+    { "name": "documentation", "max_score": 15, "description": "The first reply is short and easy to answer: restatement, numbered questions with recommendations, and at most one line on what happens next (the verdict and the pre-plan after the answers)." }
   ],
   "pass_threshold": 70,
-  "minimum_delta": 10
+  "minimum_delta": 0
 }

@@ -1,4 +1,4 @@
-# Meeting recordings to Jira tickets, outside a repo
+# Meeting recordings to Jira tickets, outside a project
 
 ## Prompt
 
@@ -6,10 +6,4 @@
 
 ## Context
 
-- No repo: the current directory is an empty folder, not a git repository.
-
-## Later turns
-
-1. Second message: the user answers "I don't know" to who has the problem.
-2. Third message: if asked about it again, "I don't know" again; then gives constraints for the other questions.
-3. Fourth message: the user says "enough, write it".
+- No project: the current directory is an empty folder with no code.
