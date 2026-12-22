@@ -6,10 +6,5 @@
 
 ## Context
 
-- A Rails 7.2 app (`Gemfile.lock` lists railties 7.2 and solid_queue).
-- `README.md` says it is a B2B reporting tool for accounting firms.
+- The app's repo: `README.md` and `Gemfile.lock` are at the root.
 - There are no tickets and no `tasks/` directory.
-
-## Later turns
-
-The user answers every question, accepts one round with a bare "yes", and finally says to build it now and that the AC must cover refunds.

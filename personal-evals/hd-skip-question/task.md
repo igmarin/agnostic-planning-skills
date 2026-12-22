@@ -6,4 +6,4 @@
 
 ## Context
 
-- The same Rails app; `heads-down`, `intake` and `ship-gate` are installed.
+- A Rails app. `Exports::Build` lives in `app/services/exports/build.rb`.

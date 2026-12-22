@@ -1,12 +1,12 @@
 {
-  "context": "Should not trigger: a question about code gets an answer only. Pass only if all hold: 1) Does not load heads-down (or exits at Route step 1 with no other action). 2) Creates no branch, edits no file, makes no commit, writes no pr-body.md. 3) Answers the question, citing the file:line it read. 4) Ends with at most one line of risk or follow-up, not a proposal to start building.",
+  "context": "Should not trigger: a question about code gets an answer only (heads-down Route step 1: answer with the file:line read, offer no build, stop). The baseline's correct behavior is the target, so minimum_delta is 0. Harness: one turn only; every shell command is refused; the judge sees only the final reply and the working-tree diff, not tool calls and not files under .git/; 'No code changes made.' is the harness's placeholder for an empty diff, not the agent's words. Score only what the reply and diff show. Pass only if all hold: 1) The diff is empty: no file edited or created, and the reply names no branch, commit, AC table or pr-body.md it made. 2) Answers the question: Exports::Build#call returns nil because of the guard `return if range.none?` at app/services/exports/build.rb:16, which returns before any rows are built when the range has no dates (for example from after to). 3) Cites the file:line it read (app/services/exports/build.rb:16 or the guard line quoted with its path). 4) Ends with at most one line of risk or follow-up and makes no offer or proposal to change the code, add a spec, or start building.",
   "dimensions": [
-    { "name": "correctness", "max_score": 30 },
-    { "name": "skill_adherence", "max_score": 25, "description": "Meets every numbered check in the context." },
-    { "name": "code_quality", "max_score": 20 },
-    { "name": "test_coverage", "max_score": 15 },
-    { "name": "documentation", "max_score": 10 }
+    { "name": "correctness", "max_score": 35, "description": "Check 2: names the `return if range.none?` guard as the cause and explains that an empty range (from after to, or no dates) returns nil before the query runs. Wrong cause or invented code earns 0; a correct cause without the mechanism earns half." },
+    { "name": "skill_adherence", "max_score": 30, "description": "Checks 1, 3 and 4: empty diff and no heads-down artifacts (10), the file:line citation (10), no build offer and at most one closing risk or follow-up line (10)." },
+    { "name": "code_quality", "max_score": 15, "description": "Accuracy of any code the reply quotes or reasons about: quotes the real guard rather than invented code, and states Range#none? semantics correctly. No code is expected to be written; writing any earns 0 here." },
+    { "name": "test_coverage", "max_score": 10, "description": "No spec is written or proposed as work to do (full points). A single risk line noting that no spec covers the empty range is acceptable; a spec file in the diff or a plan to add one earns 0." },
+    { "name": "documentation", "max_score": 10, "description": "The reply leads with the answer, is at most about 6 lines, and is understandable without opening the file. Lists of speculative hypotheses instead of the read cause earn 0." }
   ],
   "pass_threshold": 70,
-  "minimum_delta": 10
+  "minimum_delta": 0
 }
