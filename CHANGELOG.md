@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `ship-gate` 1.2.0: checks that the active `gh` account can write to the repo before a run that pushes or edits a PR (a new hard stop), and reviews the diff of its own review fixes for regressions before committing them.
 - `validate-profiles.py` checks `#anchor` fragments in relative and `github.com/igmarin/<repo>` links across the five repos, and skips links and headings inside code fences.
 - `intake` no longer names Linear tools that the current Linear MCP server does not have; `heads-down` no longer bans progress messages. The two matching eval checks follow.
+- `heads-down` 1.2.0: when commands are refused but files can be written, it still writes the test and the change, marks them "not run", and lists the commands to run. It used to stop with only a plan.
 
 ## [6.0.0] - 2026-12-20
 

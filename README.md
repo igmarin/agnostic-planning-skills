@@ -67,7 +67,10 @@ Hard stops, where the agent cannot go on:
 | The active `gh` account cannot write to the repo, and the run needs to push or edit a PR | `ship-gate` |
 | A second CI failure | `ship-gate` |
 
-Unclear AC are not a stop: `intake` records the defaults it took under Assumptions and keeps going.
+Two things are not a stop:
+
+- Unclear AC: `intake` records the defaults it took under Assumptions and keeps going.
+- Refused commands: `heads-down` still writes the test and the change, marks them "not run", and lists the commands to run.
 
 ## Using the skills
 
