@@ -64,6 +64,7 @@ Hard stops, where the agent cannot go on:
 | The same error after 3 different fixes | `heads-down` |
 | More than one PR body draft and no way to tell which | `heads-down` |
 | A ready (non-draft) PR you did not ask it to update; it asks once before pushing | `ship-gate` |
+| The active `gh` account cannot write to the repo, and the run needs to push or edit a PR | `ship-gate` |
 | A second CI failure | `ship-gate` |
 
 Unclear AC are not a stop: `intake` records the defaults it took under Assumptions and keeps going.

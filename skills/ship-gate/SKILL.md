@@ -18,7 +18,7 @@ Prove the branch is done, then open or update its draft PR. `<git-dir>` is `git 
 
 ## Before step 1
 
-- GitHub access: `gh repo view --json nameWithOwner,viewerPermission`. It fails, or shows no write access and you are not pushing to a fork: stop and name the active account (`gh api user --jq .login`). Never run `gh auth switch`; it changes the account for every session.
+- GitHub access, only when this run will push or edit a PR: `gh repo view --json nameWithOwner,viewerPermission`. It fails, or shows no write access and you are not pushing to a fork: stop and name the active account (`gh api user --jq .login`). Never run `gh auth switch`; it changes the account for every session.
 - `<base>`: the open PR's base, else `git config branch.<current>.gh-merge-base`, else `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`. Then `git fetch origin <base>`.
 - On `<base>` or the default branch: create `<type>/<key>-<slug>` (lowercase kebab-case; no ticket: `<type>/<slug>`) first. Never push to `<base>`.
 - Uncommitted changes that belong to this work: commit them. Leave the rest and name them in the final message.
